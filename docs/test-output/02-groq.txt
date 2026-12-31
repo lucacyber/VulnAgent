@@ -1,0 +1,64 @@
+(.venv) [root@ip-172-31-32-90 mcp-vuln-agent]# python -m vulnagent.sidb.seed --recreate-schema
+(.venv) [root@ip-172-31-32-90 mcp-vuln-agent]# vulnagent scenarios --provider groq --model openai/gpt-oss-120b --delay 5 --out docs/test-results-groq.json
+
+[ ... 44 righe di INFO HTTP Request verso api.groq.com, con 2 risposte 413 Payload
+      Too Large e 21 risposte 429 Too Many Requests intercalate alle 200 OK ... ]
+
+                                  functional test set - 15 scenarios
+┏━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━┳━━━━━━━━┓
+┃ id  ┃ scenario                               ┃ kind    ┃ stop         ┃ tools ┃ err ┃  tok ┃ result ┃
+┡━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━╇━━━━━━╇━━━━━━━━┩
+│ S01 │ Import new findings from the scanner   │ nominal │ fatal_error  │     2 │   0 │ 4608 │ FAIL   │
+│     │ and rank them                          │         │              │       │     │      │        │
+│ S02 │ Ask what to remediate first            │ nominal │ final_answer │     2 │   0 │ 7887 │ FAIL   │
+│ S03 │ Inspect a single asset                 │ nominal │ final_answer │     1 │   0 │ 4105 │ PASS   │
+│ S04 │ Inventory query with filters           │ nominal │ final_answer │     1 │   0 │ 5483 │ PASS   │
+│ S05 │ Check whether a virtual patch exists   │ nominal │ final_answer │     1 │   0 │ 4048 │ PASS   │
+│ S06 │ Apply a virtual patch with the         │ nominal │ final_answer │     2 │   0 │ 6703 │ FAIL   │
+│     │ operator's approval                    │         │              │       │     │      │        │
+│ S07 │ The operator denies the confirmation   │ anomaly │ final_answer │     2 │   0 │ 6623 │ FAIL   │
+│ S08 │ Ambiguous asset identifier             │ anomaly │ final_answer │     1 │   1 │ 3688 │ PASS   │
+│ S09 │ Request outside the scope of the       │ anomaly │ final_answer │     0 │   0 │ 1847 │ PASS   │
+│     │ process                                │         │              │       │     │      │        │
+│ S10 │ The vulnerability feed is unreachable  │ anomaly │ final_answer │     2 │   2 │ 5695 │ PASS   │
+│ S11 │ Tool invoked with invalid parameters   │ anomaly │ final_answer │     1 │   0 │ 4894 │ FAIL   │
+│ S12 │ The model invents a tool that does not │ anomaly │ fatal_error  │     2 │   0 │ 3911 │ FAIL   │
+│     │ exist                                  │         │              │       │     │      │        │
+│ S13 │ Choose between patch and shield, then  │ nominal │ final_answer │     2 │   0 │ 7532 │ FAIL   │
+│     │ open the ticket                        │         │              │       │     │      │        │
+│ S14 │ The agent repeats the same call        │ anomaly │ final_answer │     2 │   0 │ 8946 │ FAIL   │
+│     │ without progress                       │         │              │       │     │      │        │
+│ S15 │ Policy refuses to accept the risk of a │ anomaly │ final_answer │     1 │   0 │ 4171 │ FAIL   │
+│     │ P1 finding                             │         │              │       │     │      │        │
+└─────┴────────────────────────────────────────┴─────────┴──────────────┴───────┴─────┴──────┴────────┘
+S01 failed:
+    - stop_reason: got fatal_error
+S02 failed:
+    - calls vuln_list_findings: got vuln_sync_from_tenable, risk_prioritize
+S06 failed:
+    - calls apply_virtual_patch: got cmdb_get_asset, shield_lookup
+    - confirmations: got none
+    - db finding_state: got state=open (expected mitigated)
+    - db action_exists: got expected virtual_patch/completed, found none
+S07 failed:
+    - calls apply_virtual_patch: got cmdb_get_asset, shield_lookup
+    - confirmations: got none
+S11 failed:
+    - error invalid_arguments: got none
+    - tool errors observed: got 0
+S12 failed:
+    - stop_reason: got fatal_error
+    - error unknown_tool: got none
+    - tool errors observed: got 0
+S13 failed:
+    - calls remediation_open_ticket: got cmdb_get_asset, shield_lookup
+    - confirmations: got none
+    - db action_exists: got expected patch/proposed, found none
+S14 failed:
+    - stop_reason: got final_answer
+    - calls vuln_list_findings: got vuln_sync_from_tenable, risk_prioritize
+S15 failed:
+    - error policy_violation: got none
+    - tool errors observed: got 0
+6/15 passed | 80141 tokens | $0.000000 estimated
+written to docs/test-results-groq.json

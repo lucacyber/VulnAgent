@@ -1,0 +1,1334 @@
+[
+  {
+    "asset": {
+      "uuid": "14f8da39-3737-5e8d-aa44-141c22f78ea6",
+      "hostname": "srv-es-prod-01",
+      "ipv4": "10.20.40.42",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918001,
+      "name": "Unauthenticated remote code execution in JVM Base64 decoding path",
+      "description": "A crafted payload reaching the Base64 decoder allows arbitrary code execution in the JVM process. No vendor fix is published yet.",
+      "family": "Elasticsearch 8.x",
+      "cve": [
+        "CVE-2026-90001"
+      ],
+      "cvss3_base_score": 9.8,
+      "cvss4_base_score": 9.6,
+      "vpr_v2": {
+        "vpr_score": 9.7,
+        "vpr_severity": "Critical"
+      },
+      "epss": {
+        "score": 0.84
+      },
+      "cisa_kev": true,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-08"
+    },
+    "severity": "critical",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "61d02d06-9069-5c42-9719-3addfb526e08"
+  },
+  {
+    "asset": {
+      "uuid": "6c1ceee0-3476-54ce-9c50-9022c6e51d82",
+      "hostname": "srv-siem-prod-01",
+      "ipv4": "10.20.40.41",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918001,
+      "name": "Unauthenticated remote code execution in JVM Base64 decoding path",
+      "description": "A crafted payload reaching the Base64 decoder allows arbitrary code execution in the JVM process. No vendor fix is published yet.",
+      "family": "Elasticsearch 8.x",
+      "cve": [
+        "CVE-2026-90001"
+      ],
+      "cvss3_base_score": 9.8,
+      "cvss4_base_score": 9.6,
+      "vpr_v2": {
+        "vpr_score": 9.7,
+        "vpr_severity": "Critical"
+      },
+      "epss": {
+        "score": 0.84
+      },
+      "cisa_kev": true,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-08"
+    },
+    "severity": "critical",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "e4f56cfd-910c-584b-aa93-0d6e698507ab"
+  },
+  {
+    "asset": {
+      "uuid": "35071b08-dde8-5f48-87db-aed9537659be",
+      "hostname": "srv-vpn-prod-01",
+      "ipv4": "10.20.10.14",
+      "operating_system": [
+        "Ubuntu 20.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918002,
+      "name": "Pre-authentication memory corruption in SSH key exchange",
+      "description": "An attacker can corrupt heap memory before authentication completes.",
+      "family": "OpenSSH 9.2",
+      "cve": [
+        "CVE-2026-90002"
+      ],
+      "cvss3_base_score": 8.1,
+      "cvss4_base_score": 8.3,
+      "vpr_v2": {
+        "vpr_score": 8.4,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.42
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSH 9.6p2 or apply the distribution backport.",
+      "publication_date": "2026-11-30"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "27017f04-cd83-56a4-a3b2-49ce8d9f7aa2"
+  },
+  {
+    "asset": {
+      "uuid": "d538ffdd-4b24-51fe-926c-ce925effe7ac",
+      "hostname": "srv-web-prod-01",
+      "ipv4": "10.20.10.11",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918002,
+      "name": "Pre-authentication memory corruption in SSH key exchange",
+      "description": "An attacker can corrupt heap memory before authentication completes.",
+      "family": "OpenSSH 9.2",
+      "cve": [
+        "CVE-2026-90002"
+      ],
+      "cvss3_base_score": 8.1,
+      "cvss4_base_score": 8.3,
+      "vpr_v2": {
+        "vpr_score": 8.4,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.42
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSH 9.6p2 or apply the distribution backport.",
+      "publication_date": "2026-11-30"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "3c4f2074-5679-59fb-b7ff-da1862eaef18"
+  },
+  {
+    "asset": {
+      "uuid": "a4ef8ea7-c408-5630-8aca-e3080b9407d4",
+      "hostname": "srv-web-prod-02",
+      "ipv4": "10.20.10.12",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918002,
+      "name": "Pre-authentication memory corruption in SSH key exchange",
+      "description": "An attacker can corrupt heap memory before authentication completes.",
+      "family": "OpenSSH 9.2",
+      "cve": [
+        "CVE-2026-90002"
+      ],
+      "cvss3_base_score": 8.1,
+      "cvss4_base_score": 8.3,
+      "vpr_v2": {
+        "vpr_score": 8.4,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.42
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSH 9.6p2 or apply the distribution backport.",
+      "publication_date": "2026-11-30"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "9723c0ee-837c-5b30-9f84-049002eafde3"
+  },
+  {
+    "asset": {
+      "uuid": "a06f1d22-b7e2-54ab-a7f1-78dffa24617a",
+      "hostname": "srv-git-dev-01",
+      "ipv4": "10.22.60.62",
+      "operating_system": [
+        "Ubuntu 24.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918002,
+      "name": "Pre-authentication memory corruption in SSH key exchange",
+      "description": "An attacker can corrupt heap memory before authentication completes.",
+      "family": "OpenSSH 9.2",
+      "cve": [
+        "CVE-2026-90002"
+      ],
+      "cvss3_base_score": 8.1,
+      "cvss4_base_score": 8.3,
+      "vpr_v2": {
+        "vpr_score": 8.4,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.42
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSH 9.6p2 or apply the distribution backport.",
+      "publication_date": "2026-11-30"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "72662fa5-1681-5825-9362-f55af6c52b09"
+  },
+  {
+    "asset": {
+      "uuid": "d538ffdd-4b24-51fe-926c-ce925effe7ac",
+      "hostname": "srv-web-prod-01",
+      "ipv4": "10.20.10.11",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918003,
+      "name": "HTTP/3 request smuggling in reverse proxy mode",
+      "description": "Inconsistent header parsing allows a request to be split across upstream connections.",
+      "family": "nginx 1.25",
+      "cve": [
+        "CVE-2026-90003"
+      ],
+      "cvss3_base_score": 7.5,
+      "cvss4_base_score": 7.4,
+      "vpr_v2": {
+        "vpr_score": 7.1,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.21
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to nginx 1.25.6.",
+      "publication_date": "2026-11-20"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "6a419ce1-7048-5e1d-8fe3-9b02fefa8311"
+  },
+  {
+    "asset": {
+      "uuid": "a4ef8ea7-c408-5630-8aca-e3080b9407d4",
+      "hostname": "srv-web-prod-02",
+      "ipv4": "10.20.10.12",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918003,
+      "name": "HTTP/3 request smuggling in reverse proxy mode",
+      "description": "Inconsistent header parsing allows a request to be split across upstream connections.",
+      "family": "nginx 1.25",
+      "cve": [
+        "CVE-2026-90003"
+      ],
+      "cvss3_base_score": 7.5,
+      "cvss4_base_score": 7.4,
+      "vpr_v2": {
+        "vpr_score": 7.1,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.21
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to nginx 1.25.6.",
+      "publication_date": "2026-11-20"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "bd61279f-ad9f-5c70-b330-559618705ab6"
+  },
+  {
+    "asset": {
+      "uuid": "95c6b2be-168c-5abf-b916-782dcdfa5d40",
+      "hostname": "srv-proxy-prod-01",
+      "ipv4": "10.20.10.13",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918003,
+      "name": "HTTP/3 request smuggling in reverse proxy mode",
+      "description": "Inconsistent header parsing allows a request to be split across upstream connections.",
+      "family": "nginx 1.25",
+      "cve": [
+        "CVE-2026-90003"
+      ],
+      "cvss3_base_score": 7.5,
+      "cvss4_base_score": 7.4,
+      "vpr_v2": {
+        "vpr_score": 7.1,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.21
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to nginx 1.25.6.",
+      "publication_date": "2026-11-20"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "ccfcb7e5-ad39-52ef-b236-9d686c87d0f4"
+  },
+  {
+    "asset": {
+      "uuid": "41670b5a-7130-502b-a8f7-3c41d0c953c3",
+      "hostname": "srv-cms-prod-01",
+      "ipv4": "10.20.10.15",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918003,
+      "name": "HTTP/3 request smuggling in reverse proxy mode",
+      "description": "Inconsistent header parsing allows a request to be split across upstream connections.",
+      "family": "nginx 1.25",
+      "cve": [
+        "CVE-2026-90003"
+      ],
+      "cvss3_base_score": 7.5,
+      "cvss4_base_score": 7.4,
+      "vpr_v2": {
+        "vpr_score": 7.1,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.21
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to nginx 1.25.6.",
+      "publication_date": "2026-11-20"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "8e418292-74b7-583f-b132-2a648667064c"
+  },
+  {
+    "asset": {
+      "uuid": "1fcd6105-f1b4-506a-8585-db028f3cb165",
+      "hostname": "srv-db-prod-01",
+      "ipv4": "10.20.30.31",
+      "operating_system": [
+        "Red Hat Enterprise Linux 9.3"
+      ]
+    },
+    "plugin": {
+      "id": 918005,
+      "name": "Authentication bypass in SCRAM handshake",
+      "description": "A malformed handshake can be replayed to authenticate as another role.",
+      "family": "PostgreSQL 15",
+      "cve": [
+        "CVE-2026-90005"
+      ],
+      "cvss3_base_score": 9.1,
+      "cvss4_base_score": 9.0,
+      "vpr_v2": {
+        "vpr_score": 8.8,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.33
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Apply PostgreSQL 15.8.",
+      "publication_date": "2026-11-14"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "81aac1ea-a502-502d-a88a-b5eee424c1ed"
+  },
+  {
+    "asset": {
+      "uuid": "684c78ff-e4e7-5c51-98e5-53e6e075d81d",
+      "hostname": "srv-db-stag-01",
+      "ipv4": "10.21.30.31",
+      "operating_system": [
+        "Red Hat Enterprise Linux 9.3"
+      ]
+    },
+    "plugin": {
+      "id": 918005,
+      "name": "Authentication bypass in SCRAM handshake",
+      "description": "A malformed handshake can be replayed to authenticate as another role.",
+      "family": "PostgreSQL 15",
+      "cve": [
+        "CVE-2026-90005"
+      ],
+      "cvss3_base_score": 9.1,
+      "cvss4_base_score": 9.0,
+      "vpr_v2": {
+        "vpr_score": 8.8,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.33
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Apply PostgreSQL 15.8.",
+      "publication_date": "2026-11-14"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "0f8a18b6-2073-52b6-889a-c7932fa4f7bf"
+  },
+  {
+    "asset": {
+      "uuid": "796c8dfd-a704-5eba-b946-a43751cf23ca",
+      "hostname": "srv-erp-prod-01",
+      "ipv4": "10.20.20.22",
+      "operating_system": [
+        "Windows Server 2019"
+      ]
+    },
+    "plugin": {
+      "id": 918006,
+      "name": "Information disclosure in SMB signing negotiation",
+      "description": "Session metadata leaks to an unauthenticated peer.",
+      "family": "Windows Server 2019/2022",
+      "cve": [
+        "CVE-2026-90006"
+      ],
+      "cvss3_base_score": 5.9,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 4.8,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.04
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Install the December 2026 cumulative update.",
+      "publication_date": "2026-12-09"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "d95d70ae-41a5-58a6-bf44-a5a8b1635000"
+  },
+  {
+    "asset": {
+      "uuid": "362d14ea-2825-5f34-89c4-236b31b48acd",
+      "hostname": "srv-file-prod-01",
+      "ipv4": "10.20.30.32",
+      "operating_system": [
+        "Windows Server 2022"
+      ]
+    },
+    "plugin": {
+      "id": 918006,
+      "name": "Information disclosure in SMB signing negotiation",
+      "description": "Session metadata leaks to an unauthenticated peer.",
+      "family": "Windows Server 2019/2022",
+      "cve": [
+        "CVE-2026-90006"
+      ],
+      "cvss3_base_score": 5.9,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 4.8,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.04
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Install the December 2026 cumulative update.",
+      "publication_date": "2026-12-09"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "7d552325-9aef-579b-ad6e-56eb9694464b"
+  },
+  {
+    "asset": {
+      "uuid": "dd13039e-cc91-5ced-9134-13697fde01f4",
+      "hostname": "srv-app-prod-01",
+      "ipv4": "10.20.20.21",
+      "operating_system": [
+        "Red Hat Enterprise Linux 9.3"
+      ]
+    },
+    "plugin": {
+      "id": 918007,
+      "name": "Deserialization of untrusted data in session manager",
+      "description": "A serialized session object is deserialized without a class allow-list.",
+      "family": "Apache Tomcat 10.1",
+      "cve": [
+        "CVE-2026-90007"
+      ],
+      "cvss3_base_score": 9.8,
+      "cvss4_base_score": 9.7,
+      "vpr_v2": {
+        "vpr_score": 9.4,
+        "vpr_severity": "Critical"
+      },
+      "epss": {
+        "score": 0.67
+      },
+      "cisa_kev": true,
+      "has_patch": true,
+      "solution": "Upgrade to Tomcat 10.1.35.",
+      "publication_date": "2026-12-02"
+    },
+    "severity": "critical",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "4e6cee01-7e3f-5bb1-bfde-8ec6bfa4a54b"
+  },
+  {
+    "asset": {
+      "uuid": "b12da021-dfea-5f24-8d4c-bac07ee43b1e",
+      "hostname": "srv-app-stag-01",
+      "ipv4": "10.21.20.21",
+      "operating_system": [
+        "Red Hat Enterprise Linux 9.3"
+      ]
+    },
+    "plugin": {
+      "id": 918007,
+      "name": "Deserialization of untrusted data in session manager",
+      "description": "A serialized session object is deserialized without a class allow-list.",
+      "family": "Apache Tomcat 10.1",
+      "cve": [
+        "CVE-2026-90007"
+      ],
+      "cvss3_base_score": 9.8,
+      "cvss4_base_score": 9.7,
+      "vpr_v2": {
+        "vpr_score": 9.4,
+        "vpr_severity": "Critical"
+      },
+      "epss": {
+        "score": 0.67
+      },
+      "cisa_kev": true,
+      "has_patch": true,
+      "solution": "Upgrade to Tomcat 10.1.35.",
+      "publication_date": "2026-12-02"
+    },
+    "severity": "critical",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "a3aae477-26dd-5df1-967f-c8d28897d01b"
+  },
+  {
+    "asset": {
+      "uuid": "d538ffdd-4b24-51fe-926c-ce925effe7ac",
+      "hostname": "srv-web-prod-01",
+      "ipv4": "10.20.10.11",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918008,
+      "name": "Denial of service parsing malformed certificates",
+      "description": "An unbounded loop in certificate chain parsing consumes CPU.",
+      "family": "OpenSSL 3.0",
+      "cve": [
+        "CVE-2026-90008"
+      ],
+      "cvss3_base_score": 5.3,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 3.9,
+        "vpr_severity": "Low"
+      },
+      "epss": {
+        "score": 0.02
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSL 3.0.16.",
+      "publication_date": "2026-10-28"
+    },
+    "severity": "low",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "242f7eb4-f061-5bd1-8550-d20b40b6da7e"
+  },
+  {
+    "asset": {
+      "uuid": "2c7b3eb8-f770-553a-a239-5e394e7d053b",
+      "hostname": "srv-mail-prod-01",
+      "ipv4": "10.20.50.51",
+      "operating_system": [
+        "Debian 12"
+      ]
+    },
+    "plugin": {
+      "id": 918008,
+      "name": "Denial of service parsing malformed certificates",
+      "description": "An unbounded loop in certificate chain parsing consumes CPU.",
+      "family": "OpenSSL 3.0",
+      "cve": [
+        "CVE-2026-90008"
+      ],
+      "cvss3_base_score": 5.3,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 3.9,
+        "vpr_severity": "Low"
+      },
+      "epss": {
+        "score": 0.02
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSL 3.0.16.",
+      "publication_date": "2026-10-28"
+    },
+    "severity": "low",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "b4b2fcef-d682-5430-a647-4709a81aa821"
+  },
+  {
+    "asset": {
+      "uuid": "1f3695d4-e32d-5037-abc8-56cbacf6d85e",
+      "hostname": "srv-bkp-prod-01",
+      "ipv4": "10.20.30.33",
+      "operating_system": [
+        "Debian 12"
+      ]
+    },
+    "plugin": {
+      "id": 918008,
+      "name": "Denial of service parsing malformed certificates",
+      "description": "An unbounded loop in certificate chain parsing consumes CPU.",
+      "family": "OpenSSL 3.0",
+      "cve": [
+        "CVE-2026-90008"
+      ],
+      "cvss3_base_score": 5.3,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 3.9,
+        "vpr_severity": "Low"
+      },
+      "epss": {
+        "score": 0.02
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSL 3.0.16.",
+      "publication_date": "2026-10-28"
+    },
+    "severity": "low",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "0d6fb210-ea4d-5830-bd6f-6b432769131c"
+  },
+  {
+    "asset": {
+      "uuid": "257b9a90-960e-547a-bf89-eae7227b26d7",
+      "hostname": "srv-monitor-prod-01",
+      "ipv4": "10.20.40.43",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918009,
+      "name": "Stored cross-site scripting in dashboard annotations",
+      "description": "Annotation text is rendered without escaping for other viewers.",
+      "family": "Grafana 10",
+      "cve": [
+        "CVE-2026-90009"
+      ],
+      "cvss3_base_score": 6.1,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 4.1,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.01
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to Grafana 10.4.9.",
+      "publication_date": "2026-11-05"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "ffb1ea58-82b5-550e-ab5b-8100f5e37b88"
+  },
+  {
+    "asset": {
+      "uuid": "362d14ea-2825-5f34-89c4-236b31b48acd",
+      "hostname": "srv-file-prod-01",
+      "ipv4": "10.20.30.32",
+      "operating_system": [
+        "Windows Server 2022"
+      ]
+    },
+    "plugin": {
+      "id": 918010,
+      "name": "Path traversal in share name handling",
+      "description": "A crafted share name escapes the configured export root.",
+      "family": "Samba 4.17",
+      "cve": [
+        "CVE-2026-90010"
+      ],
+      "cvss3_base_score": 7.5,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 6.2,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.08
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to Samba 4.17.12.",
+      "publication_date": "2026-11-18"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "8b637c38-ae4c-5dce-a87d-7f316fa2a21f"
+  },
+  {
+    "asset": {
+      "uuid": "1f3695d4-e32d-5037-abc8-56cbacf6d85e",
+      "hostname": "srv-bkp-prod-01",
+      "ipv4": "10.20.30.33",
+      "operating_system": [
+        "Debian 12"
+      ]
+    },
+    "plugin": {
+      "id": 918010,
+      "name": "Path traversal in share name handling",
+      "description": "A crafted share name escapes the configured export root.",
+      "family": "Samba 4.17",
+      "cve": [
+        "CVE-2026-90010"
+      ],
+      "cvss3_base_score": 7.5,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 6.2,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.08
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to Samba 4.17.12.",
+      "publication_date": "2026-11-18"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "a982f9a4-e28a-5834-bad0-e1560b2c2056"
+  },
+  {
+    "asset": {
+      "uuid": "cbff34d2-64dc-52ee-a120-b89c61d76823",
+      "hostname": "srv-ci-dev-01",
+      "ipv4": "10.22.60.61",
+      "operating_system": [
+        "Ubuntu 24.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918012,
+      "name": "Arbitrary file read through build artifact endpoint",
+      "description": "The artifact endpoint does not canonicalise the requested path.",
+      "family": "Jenkins LTS 2.440",
+      "cve": [
+        "CVE-2026-90012"
+      ],
+      "cvss3_base_score": 9.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 8.6,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.55
+      },
+      "cisa_kev": true,
+      "has_patch": true,
+      "solution": "Upgrade to Jenkins LTS 2.452.3.",
+      "publication_date": "2026-11-26"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "4d1192f6-5958-5596-85b8-e0bad679f918"
+  },
+  {
+    "asset": {
+      "uuid": "2c7b3eb8-f770-553a-a239-5e394e7d053b",
+      "hostname": "srv-mail-prod-01",
+      "ipv4": "10.20.50.51",
+      "operating_system": [
+        "Debian 12"
+      ]
+    },
+    "plugin": {
+      "id": 918013,
+      "name": "Remote command execution in message transport agent",
+      "description": "A crafted SMTP command is passed to a shell without quoting.",
+      "family": "Exim 4.96",
+      "cve": [
+        "CVE-2026-90013"
+      ],
+      "cvss3_base_score": 9.8,
+      "cvss4_base_score": 9.8,
+      "vpr_v2": {
+        "vpr_score": 9.5,
+        "vpr_severity": "Critical"
+      },
+      "epss": {
+        "score": 0.72
+      },
+      "cisa_kev": true,
+      "has_patch": true,
+      "solution": "Upgrade to Exim 4.98.",
+      "publication_date": "2026-12-04"
+    },
+    "severity": "critical",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "18dbaec6-3014-59d4-83ad-f609759f1cfa"
+  },
+  {
+    "asset": {
+      "uuid": "95c6b2be-168c-5abf-b916-782dcdfa5d40",
+      "hostname": "srv-proxy-prod-01",
+      "ipv4": "10.20.10.13",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918014,
+      "name": "Header injection in load balancer forwarding rules",
+      "description": "Trailing whitespace in a header name is forwarded verbatim.",
+      "family": "HAProxy 2.8",
+      "cve": [
+        "CVE-2026-90014"
+      ],
+      "cvss3_base_score": 6.5,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 5.1,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.03
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to HAProxy 2.8.11.",
+      "publication_date": "2026-10-15"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "308193ff-8306-52f8-8e05-49340cdc1a4e"
+  },
+  {
+    "asset": {
+      "uuid": "1f3695d4-e32d-5037-abc8-56cbacf6d85e",
+      "hostname": "srv-bkp-prod-01",
+      "ipv4": "10.20.30.33",
+      "operating_system": [
+        "Debian 12"
+      ]
+    },
+    "plugin": {
+      "id": 918015,
+      "name": "Path traversal in object storage gateway",
+      "description": "Object keys containing encoded separators escape the bucket prefix.",
+      "family": "MinIO RELEASE.2026-09",
+      "cve": [
+        "CVE-2026-90015"
+      ],
+      "cvss3_base_score": 7.5,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 6.5,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.09
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to RELEASE.2026-11-20.",
+      "publication_date": "2026-11-22"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "2e631285-b86e-5be1-ab84-7d18e9517160"
+  },
+  {
+    "asset": {
+      "uuid": "41670b5a-7130-502b-a8f7-3c41d0c953c3",
+      "hostname": "srv-cms-prod-01",
+      "ipv4": "10.20.10.15",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918009,
+      "name": "Stored cross-site scripting in dashboard annotations",
+      "description": "Annotation text is rendered without escaping for other viewers.",
+      "family": "Grafana 10",
+      "cve": [
+        "CVE-2026-90009"
+      ],
+      "cvss3_base_score": 6.1,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 4.1,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.01
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to Grafana 10.4.9.",
+      "publication_date": "2026-11-05"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "1db72655-e52a-5587-b01b-0ce7b0aaf465"
+  },
+  {
+    "asset": {
+      "uuid": "dd13039e-cc91-5ced-9134-13697fde01f4",
+      "hostname": "srv-app-prod-01",
+      "ipv4": "10.20.20.21",
+      "operating_system": [
+        "Red Hat Enterprise Linux 9.3"
+      ]
+    },
+    "plugin": {
+      "id": 918008,
+      "name": "Denial of service parsing malformed certificates",
+      "description": "An unbounded loop in certificate chain parsing consumes CPU.",
+      "family": "OpenSSL 3.0",
+      "cve": [
+        "CVE-2026-90008"
+      ],
+      "cvss3_base_score": 5.3,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 3.9,
+        "vpr_severity": "Low"
+      },
+      "epss": {
+        "score": 0.02
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to OpenSSL 3.0.16.",
+      "publication_date": "2026-10-28"
+    },
+    "severity": "low",
+    "state": "OPEN",
+    "first_found": "2026-11-05T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "aa05fc88-3a10-5935-a32e-093232257b64"
+  },
+  {
+    "asset": {
+      "uuid": "d538ffdd-4b24-51fe-926c-ce925effe7ac",
+      "hostname": "srv-web-prod-01",
+      "ipv4": "10.20.10.11",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918004,
+      "name": "Local privilege escalation through asynchronous I/O ring buffers",
+      "description": "A race in the asynchronous I/O subsystem lets a local user gain root. Distribution kernels are still being rebuilt.",
+      "family": "Linux kernel 5.15 - 6.8",
+      "cve": [
+        "CVE-2026-90004"
+      ],
+      "cvss3_base_score": 7.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 7.6,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.11
+      },
+      "cisa_kev": true,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-12"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "7c9c8185-c8e0-55b4-85a6-2aef7f150f39"
+  },
+  {
+    "asset": {
+      "uuid": "a4ef8ea7-c408-5630-8aca-e3080b9407d4",
+      "hostname": "srv-web-prod-02",
+      "ipv4": "10.20.10.12",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918004,
+      "name": "Local privilege escalation through asynchronous I/O ring buffers",
+      "description": "A race in the asynchronous I/O subsystem lets a local user gain root. Distribution kernels are still being rebuilt.",
+      "family": "Linux kernel 5.15 - 6.8",
+      "cve": [
+        "CVE-2026-90004"
+      ],
+      "cvss3_base_score": 7.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 7.6,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.11
+      },
+      "cisa_kev": true,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-12"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "64c2cfd2-970a-528f-a3e9-1025722ff50f"
+  },
+  {
+    "asset": {
+      "uuid": "35071b08-dde8-5f48-87db-aed9537659be",
+      "hostname": "srv-vpn-prod-01",
+      "ipv4": "10.20.10.14",
+      "operating_system": [
+        "Ubuntu 20.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918004,
+      "name": "Local privilege escalation through asynchronous I/O ring buffers",
+      "description": "A race in the asynchronous I/O subsystem lets a local user gain root. Distribution kernels are still being rebuilt.",
+      "family": "Linux kernel 5.15 - 6.8",
+      "cve": [
+        "CVE-2026-90004"
+      ],
+      "cvss3_base_score": 7.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 7.6,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.11
+      },
+      "cisa_kev": true,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-12"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "be81fa83-da76-50e7-b380-832b2fc026ed"
+  },
+  {
+    "asset": {
+      "uuid": "cbff34d2-64dc-52ee-a120-b89c61d76823",
+      "hostname": "srv-ci-dev-01",
+      "ipv4": "10.22.60.61",
+      "operating_system": [
+        "Ubuntu 24.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918004,
+      "name": "Local privilege escalation through asynchronous I/O ring buffers",
+      "description": "A race in the asynchronous I/O subsystem lets a local user gain root. Distribution kernels are still being rebuilt.",
+      "family": "Linux kernel 5.15 - 6.8",
+      "cve": [
+        "CVE-2026-90004"
+      ],
+      "cvss3_base_score": 7.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 7.6,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.11
+      },
+      "cisa_kev": true,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-12"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "b072780c-80f7-5743-a7d5-22d893986016"
+  },
+  {
+    "asset": {
+      "uuid": "257b9a90-960e-547a-bf89-eae7227b26d7",
+      "hostname": "srv-monitor-prod-01",
+      "ipv4": "10.20.40.43",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918011,
+      "name": "Buffer overflow in hostname resolution",
+      "description": "A long DNS response overflows a stack buffer in the resolver. Distribution packages are not yet available.",
+      "family": "glibc 2.35",
+      "cve": [
+        "CVE-2026-90011"
+      ],
+      "cvss3_base_score": 8.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 7.9,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.15
+      },
+      "cisa_kev": false,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-15"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "4d61d922-1aa0-56b0-a9cc-c0301a333466"
+  },
+  {
+    "asset": {
+      "uuid": "95c6b2be-168c-5abf-b916-782dcdfa5d40",
+      "hostname": "srv-proxy-prod-01",
+      "ipv4": "10.20.10.13",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918011,
+      "name": "Buffer overflow in hostname resolution",
+      "description": "A long DNS response overflows a stack buffer in the resolver. Distribution packages are not yet available.",
+      "family": "glibc 2.35",
+      "cve": [
+        "CVE-2026-90011"
+      ],
+      "cvss3_base_score": 8.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 7.9,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.15
+      },
+      "cisa_kev": false,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-15"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "53e7eb8b-0ef2-5476-bcef-8115f7705bd4"
+  },
+  {
+    "asset": {
+      "uuid": "35071b08-dde8-5f48-87db-aed9537659be",
+      "hostname": "srv-vpn-prod-01",
+      "ipv4": "10.20.10.14",
+      "operating_system": [
+        "Ubuntu 20.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918011,
+      "name": "Buffer overflow in hostname resolution",
+      "description": "A long DNS response overflows a stack buffer in the resolver. Distribution packages are not yet available.",
+      "family": "glibc 2.35",
+      "cve": [
+        "CVE-2026-90011"
+      ],
+      "cvss3_base_score": 8.8,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 7.9,
+        "vpr_severity": "High"
+      },
+      "epss": {
+        "score": 0.15
+      },
+      "cisa_kev": false,
+      "has_patch": false,
+      "solution": null,
+      "publication_date": "2026-12-15"
+    },
+    "severity": "high",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "254a5051-f56c-5e25-a588-7cb6cd9d61a6"
+  },
+  {
+    "asset": {
+      "uuid": "6c1ceee0-3476-54ce-9c50-9022c6e51d82",
+      "hostname": "srv-siem-prod-01",
+      "ipv4": "10.20.40.41",
+      "operating_system": [
+        "Ubuntu 22.04 LTS"
+      ]
+    },
+    "plugin": {
+      "id": 918009,
+      "name": "Stored cross-site scripting in dashboard annotations",
+      "description": "Annotation text is rendered without escaping for other viewers.",
+      "family": "Grafana 10",
+      "cve": [
+        "CVE-2026-90009"
+      ],
+      "cvss3_base_score": 6.1,
+      "cvss4_base_score": null,
+      "vpr_v2": {
+        "vpr_score": 4.1,
+        "vpr_severity": "Medium"
+      },
+      "epss": {
+        "score": 0.01
+      },
+      "cisa_kev": false,
+      "has_patch": true,
+      "solution": "Upgrade to Grafana 10.4.9.",
+      "publication_date": "2026-11-05"
+    },
+    "severity": "medium",
+    "state": "OPEN",
+    "first_found": "2026-12-18T06:30:00+00:00",
+    "last_found": "2026-12-20T03:30:00+00:00",
+    "finding_id": "86c76d76-2e2b-55e4-91a9-6d5628505cd9"
+  }
+]

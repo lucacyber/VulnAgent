@@ -1,0 +1,23 @@
+# PostgreSQL for the EC2 demo. The project defaults to SQLite and needs none of this
+# to run locally.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vulnagent-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vulnagent
+      POSTGRES_USER: vulnagent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vulnagent -d vulnagent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

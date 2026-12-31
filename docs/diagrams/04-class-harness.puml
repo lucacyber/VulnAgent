@@ -1,0 +1,234 @@
+@startuml class-harness
+' Class diagram of the agentic harness.
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 11
+skinparam class {
+  BackgroundColor #FCFCFD
+  BorderColor #2C5F8D
+  ArrowColor #2C5F8D
+  HeaderBackgroundColor #E8EFF7
+}
+skinparam packageStyle rectangle
+
+package "harness" {
+
+  class AgentLoop {
+    + client : Client
+    + provider : LLMProvider
+    + confirmation : ConfirmationPolicy
+    + registry : ToolRegistry
+    + config : LoopConfig
+    --
+    + run(request, scenario_id) : AgentResult
+    - _ask_model(messages, tools, ...) : LLMResponse
+    - _tool_message(call, content, is_error) : dict
+    - _is_looping(signatures) : bool
+  }
+
+  class LoopConfig {
+    + max_iterations : int = 8
+    + max_total_tokens : int = 60000
+    + max_tool_errors : int = 3
+    + max_repeated_calls : int = 2
+    + max_model_retries : int = 1
+    + system_prompt : str
+  }
+
+  enum StopReason {
+    FINAL_ANSWER
+    MAX_ITERATIONS
+    TOKEN_BUDGET
+    TOOL_ERROR_BUDGET
+    LOOP_DETECTED
+    USER_ABORT
+    FATAL_ERROR
+  }
+
+  class AgentResult {
+    + run_id : str
+    + stop_reason : StopReason
+    + final_answer : str
+    + iterations : int
+    + tool_calls : int
+    + tool_errors : int
+    + confirmations : list
+    + usage : dict
+    + log_path : Path
+  }
+
+  class ToolRegistry {
+    + client : Client
+    + specs : dict<str, ToolSpec>
+    - _validators : dict<str, Draft202012Validator>
+    --
+    + discover() : list<ToolSpec>
+    + validate(call) : None
+    + call(call) : ToolOutcome
+    + requires_confirmation(name) : bool
+  }
+
+  class ToolSpec {
+    + name : str
+    + description : str
+    + input_schema : dict
+    + destructive : bool
+    + read_only : bool
+  }
+
+  class ToolOutcome {
+    + content : str
+    + is_error : bool
+    + error_type : str
+    + structured : dict
+  }
+
+  abstract class ConfirmationPolicy {
+    + name : str
+    --
+    + {abstract} confirm(request) : ConfirmationDecision
+  }
+  class InteractivePolicy
+  class AutoApprovePolicy
+  class ScriptedPolicy {
+    + answers : list
+  }
+
+  class ConfirmationRequest {
+    + call : ToolCall
+    + spec : ToolSpec
+    + iteration : int
+    --
+    + render() : str
+  }
+  class ConfirmationDecision {
+    + approved : bool
+    + reason : str
+    + abort_run : bool
+    + outcome : str
+  }
+
+  class StructuredLogger {
+    + run_id : str
+    + path : Path
+    + step_index : int
+    + tool_calls : int
+    + tool_errors : int
+    --
+    + llm_request(...) : None
+    + llm_response(...) : None
+    + tool_call(...) : None
+    + tool_result(...) : None
+    + confirmation(...) : None
+    + error(...) : None
+    + run_end(...) : None
+  }
+
+  class TokenAccountant {
+    + provider : LLMProvider
+    + total : Usage
+    + per_iteration : list<Usage>
+    --
+    + add(usage) : Usage
+    + estimated_cost_usd : float
+    + summary() : dict
+  }
+}
+
+package "harness.providers" {
+
+  abstract class LLMProvider {
+    + name : str
+    + model : str
+    + price_per_mtok : tuple
+    --
+    + {abstract} chat(messages, tools) : LLMResponse
+    + estimate_cost(usage) : float
+    + describe() : dict
+  }
+
+  class OllamaProvider {
+    + base_url : str
+    + num_ctx : int
+  }
+  class OpenAICompatibleProvider {
+    + flavour : str
+    + api_key : str
+  }
+  class AnthropicProvider {
+    + max_tokens : int
+    --
+    - _split(messages) : (str, list)
+  }
+  class ScriptedProvider {
+    + steps : list<ScriptStep>
+    - _cursor : int
+    --
+    + reset() : None
+  }
+
+  class LLMResponse {
+    + text : str
+    + tool_calls : list<ToolCall>
+    + usage : Usage
+    + finish_reason : str
+    + wants_tools : bool
+  }
+  class ToolCall {
+    + id : str
+    + name : str
+    + arguments : dict
+    --
+    + signature() : str
+  }
+  class Usage {
+    + prompt_tokens : int
+    + completion_tokens : int
+    + total_tokens : int
+  }
+}
+
+AgentLoop *-- LoopConfig
+AgentLoop *-- ToolRegistry
+AgentLoop --> ConfirmationPolicy
+AgentLoop --> LLMProvider
+AgentLoop ..> StructuredLogger : creates
+AgentLoop ..> TokenAccountant : creates
+AgentLoop ..> AgentResult : returns
+AgentLoop ..> StopReason
+
+ToolRegistry *-- ToolSpec
+ToolRegistry ..> ToolOutcome
+
+ConfirmationPolicy <|-- InteractivePolicy
+ConfirmationPolicy <|-- AutoApprovePolicy
+ConfirmationPolicy <|-- ScriptedPolicy
+ConfirmationPolicy ..> ConfirmationRequest
+ConfirmationPolicy ..> ConfirmationDecision
+
+LLMProvider <|-- OllamaProvider
+LLMProvider <|-- OpenAICompatibleProvider
+LLMProvider <|-- AnthropicProvider
+LLMProvider <|-- ScriptedProvider
+LLMProvider ..> LLMResponse
+LLMResponse *-- ToolCall
+LLMResponse *-- Usage
+TokenAccountant --> Usage
+
+note bottom of ConfirmationPolicy
+  Quali tool siano soggetti a conferma
+  non è una lista scritta a mano: deriva
+  dall'annotation destructive_hint che il
+  server MCP pubblica in tools/list.
+end note
+
+note bottom of LLMProvider
+  Livello di astrazione dal fornitore
+  richiesto dalla traccia: aggiungere un
+  vendor significa aggiungere un file e
+  una riga in build_provider.
+end note
+
+@enduml

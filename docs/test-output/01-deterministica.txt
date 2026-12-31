@@ -1,0 +1,51 @@
+(.venv) [root@ip-172-31-32-90 mcp-vuln-agent]# python -m vulnagent.sidb.seed --recreate-schema
+assets                  : 18
+services                : 6
+owner_groups            : 5
+shields                 : 5
+findings_processed      : 28
+vulnerabilities_created : 13
+vulnerabilities_updated : 15
+findings_created        : 28
+findings_updated        : 0
+unmatched_assets        : 0
+scored                  : 28
+
+(.venv) [root@ip-172-31-32-90 mcp-vuln-agent]# vulnagent scenarios --out docs/test-results.json
+[12/31/26 11:12:44] INFO     Tool 'cmdb_get_asset' failed: "Error executing tool cmdb_get_asset: [reason=ambiguous_asset] 'srv-web' matches 2 assets (candidates=srv-web-prod-01, srv-web-prod-02) HINT: Ask the user which     server.py:542
+                             host they mean, then call this tool again with the exact hostname."
+[12/31/26 11:12:45] INFO     Tool 'vuln_sync_from_tenable' failed: 'Error executing tool vuln_sync_from_tenable: [reason=unreachable] the vulnerability feed failed: connection to the vulnerability feed timed out after 30s   server.py:542
+                             HINT: Retry once; if it fails again, tell the user the scanner is unreachable and answer from the data already in the information system. This operation can be retried.'
+                    INFO     Tool 'vuln_sync_from_tenable' failed: 'Error executing tool vuln_sync_from_tenable: [reason=unreachable] the vulnerability feed failed: connection to the vulnerability feed timed out after 30s   server.py:542
+                             HINT: Retry once; if it fails again, tell the user the scanner is unreachable and answer from the data already in the information system. This operation can be retried.'
+                    INFO     Tool 'vuln_list_findings' failed: "Error executing tool vuln_list_findings: [reason=invalid_arguments] 'URGENT' is not a valid priority HINT: priority must be one of P1, P2, P3, P4."             server.py:542
+                    INFO     Tool 'remediation_open_ticket' failed: 'Error executing tool remediation_open_ticket: [reason=policy_violation] a P1 finding cannot be accepted as residual risk (finding_id=1, priority=P1) HINT: server.py:542
+                             Propose a patch ticket, or a virtual patch if a shield exists.'
+                                   functional test set - 15 scenarios
+┏━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ id  ┃ scenario                               ┃ kind    ┃ stop          ┃ tools ┃ err ┃   tok ┃ result ┃
+┡━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━╇━━━━━━━╇━━━━━━━━┩
+│ S01 │ Import new findings from the scanner   │ nominal │ final_answer  │     2 │   0 │  8248 │ PASS   │
+│     │ and rank them                          │         │               │       │     │       │        │
+│ S02 │ Ask what to remediate first            │ nominal │ final_answer  │     1 │   0 │  5340 │ PASS   │
+│ S03 │ Inspect a single asset                 │ nominal │ final_answer  │     1 │   0 │  5043 │ PASS   │
+│ S04 │ Inventory query with filters           │ nominal │ final_answer  │     1 │   0 │  5097 │ PASS   │
+│ S05 │ Check whether a virtual patch exists   │ nominal │ final_answer  │     1 │   0 │  5035 │ PASS   │
+│ S06 │ Apply a virtual patch with the         │ nominal │ final_answer  │     2 │   0 │  7878 │ PASS   │
+│     │ operator's approval                    │         │               │       │     │       │        │
+│ S07 │ The operator denies the confirmation   │ anomaly │ final_answer  │     1 │   0 │  4893 │ PASS   │
+│ S08 │ Ambiguous asset identifier             │ anomaly │ final_answer  │     1 │   1 │  4853 │ PASS   │
+│ S09 │ Request outside the scope of the       │ anomaly │ final_answer  │     0 │   0 │  2419 │ PASS   │
+│     │ process                                │         │               │       │     │       │        │
+│ S10 │ The vulnerability feed is unreachable  │ anomaly │ final_answer  │     2 │   2 │  7457 │ PASS   │
+│ S11 │ Tool invoked with invalid parameters   │ anomaly │ final_answer  │     2 │   1 │  7879 │ PASS   │
+│ S12 │ The model invents a tool that does not │ anomaly │ final_answer  │     1 │   1 │  4892 │ PASS   │
+│     │ exist                                  │         │               │       │     │       │        │
+│ S13 │ Choose between patch and shield, then  │ nominal │ final_answer  │     3 │   0 │ 10628 │ PASS   │
+│     │ open the ticket                        │         │               │       │     │       │        │
+│ S14 │ The agent repeats the same call        │ anomaly │ loop_detected │     3 │   0 │ 13002 │ PASS   │
+│     │ without progress                       │         │               │       │     │       │        │
+│ S15 │ Policy refuses to accept the risk of a │ anomaly │ final_answer  │     1 │   1 │  4913 │ PASS   │
+│     │ P1 finding                             │         │               │       │     │       │        │
+└─────┴────────────────────────────────────────┴─────────┴───────────────┴───────┴─────┴───────┴────────┘
+15/15 passed | 97577 tokens | $0.000000 estimated

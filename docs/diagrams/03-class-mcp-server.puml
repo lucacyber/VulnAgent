@@ -1,0 +1,215 @@
+@startuml class-mcp-server
+' Class diagram of the MCP server and its integration adapters.
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 11
+skinparam class {
+  BackgroundColor #FCFCFD
+  BorderColor #2C5F8D
+  ArrowColor #2C5F8D
+  HeaderBackgroundColor #E8EFF7
+}
+skinparam packageStyle rectangle
+
+package "mcp_server" {
+
+  class VulnAgentServer <<MCPServer>> {
+    + name = "vulnagent-mcp"
+    + version = "1.0.0"
+    + instructions : str
+    --
+    + build_server() : MCPServer
+    + run(transport) : None
+  }
+
+  class ServerContext {
+    - _feed : VulnFeedProvider
+    - _remediation : RemediationProvider
+    + settings : Settings
+    + actor_id : str
+    --
+    + feed : VulnFeedProvider
+    + remediation : RemediationProvider
+    + health() : dict
+  }
+
+  package "tools" {
+    class CmdbTools <<module>> {
+      + cmdb_search_assets(...) : AssetSearchResult
+      + cmdb_get_asset(...) : AssetDetail
+    }
+    class VulnerabilityTools <<module>> {
+      + vuln_sync_from_tenable(...) : SyncResult
+      + vuln_list_findings(...) : FindingListResult
+      + risk_prioritize(...) : PrioritiseResult
+    }
+    class RemediationTools <<module>> {
+      + shield_lookup(...) : ShieldLookupResult
+      + remediation_open_ticket(...) : TicketResult
+      + apply_virtual_patch(...) : VirtualPatchResult
+      + rollback_virtual_patch(...) : VirtualPatchResult
+    }
+  }
+
+  class ToolError <<exception>> {
+    + reason : str
+    + message : str
+    + hint : str
+    + retryable : bool
+    --
+    + render() : str
+  }
+}
+
+package "risk" {
+  class RiskEngine <<module>> {
+    + ENGINE_VERSION = "1.1.0"
+    + W_THREAT = 0.45
+    + W_EXPOSURE = 0.25
+    + W_BUSINESS = 0.30
+    --
+    + assess(finding, has_shield, today) : RiskResult
+    + threat_component(vuln) : float
+    + exposure_component(asset) : float
+    + business_component(asset) : float
+    + threat_gate(threat) : float
+    + classify(score) : (Priority, int)
+  }
+  class RiskResult {
+    + risk_score : float
+    + priority : Priority
+    + sla_due_date : date
+    + threat_component : float
+    + exposure_component : float
+    + business_component : float
+    + rationale : str
+  }
+}
+
+package "integrations" {
+
+  abstract class VulnFeedProvider {
+    + name : str
+    --
+    + {abstract} fetch_findings(since_days, min_vpr, limit) : list<NormalisedFinding>
+    + {abstract} health() : dict
+  }
+  class TenableVMProvider {
+    - _client : httpx.Client
+    --
+    + fetch_findings(...) : list<NormalisedFinding>
+    - _request_export(...) : str
+    - _wait_for_chunks(uuid) : list<int>
+    - _download_chunk(uuid, id) : list<dict>
+  }
+  class FixtureProvider {
+    + path : Path
+    --
+    + fetch_findings(...) : list<NormalisedFinding>
+  }
+
+  abstract class RemediationProvider {
+    + name : str
+    --
+    + {abstract} preflight(host, shield) : ShieldOperationResult
+    + {abstract} apply_shield(host, shield, dry_run) : ShieldOperationResult
+    + {abstract} rollback_shield(host, shield) : ShieldOperationResult
+    + {abstract} list_shields(host) : list<AttestationRecord>
+    + {abstract} health() : dict
+  }
+  class ShirudoAdapter {
+    + settings : ShirudoSettings
+    --
+    - _run(host, args) : CommandResult
+    - _attest(host, ref) : AttestationRecord
+  }
+  class SimulatedRemediationProvider {
+    - _state : dict
+  }
+
+  class NormalisedFinding {
+    + cve_id : str
+    + asset_hostname : str
+    + vpr_v2_score : float
+    + epss_score : float
+    + is_kev : bool
+    + patch_available : bool
+  }
+  class AttestationRecord {
+    + host : str
+    + upatch_ref : str
+    + loaded : bool
+    + verified : bool
+    + quote_digest : str
+    --
+    + as_evidence() : str
+  }
+}
+
+package "sidb" {
+  class Repository <<module>> {
+    + resolve_asset(session, identifier) : Asset
+    + search_assets(session, **filters) : list<Asset>
+    + list_findings(session, **filters) : list
+    + lookup_shields(session, cve, os) : list
+    + open_remediation_action(...) : RemediationAction
+    + write_audit(...) : AuditLog
+  }
+  class IngestService <<module>> {
+    + ingest_findings(session, findings) : dict
+  }
+  class ScoringService <<module>> {
+    + score_finding(session, finding) : RiskAssessment
+    + rescore_findings(session, scope) : list
+  }
+}
+
+VulnAgentServer *-- CmdbTools
+VulnAgentServer *-- VulnerabilityTools
+VulnAgentServer *-- RemediationTools
+VulnAgentServer ..> ToolError : raises
+
+CmdbTools ..> Repository
+VulnerabilityTools ..> Repository
+VulnerabilityTools ..> IngestService
+VulnerabilityTools ..> ScoringService
+RemediationTools ..> Repository
+RemediationTools ..> ScoringService
+
+VulnerabilityTools --> ServerContext
+RemediationTools --> ServerContext
+
+ServerContext --> VulnFeedProvider
+ServerContext --> RemediationProvider
+
+VulnFeedProvider <|-- TenableVMProvider
+VulnFeedProvider <|-- FixtureProvider
+RemediationProvider <|-- ShirudoAdapter
+RemediationProvider <|-- SimulatedRemediationProvider
+
+VulnFeedProvider ..> NormalisedFinding : produces
+RemediationProvider ..> AttestationRecord : produces
+
+ScoringService ..> RiskEngine
+RiskEngine ..> RiskResult
+
+note right of VulnFeedProvider
+  Porta dell'architettura esagonale:
+  l'adapter reale e quello a fixture
+  condividono la stessa funzione di
+  normalizzazione, quindi il codice
+  collaudato offline è lo stesso che
+  gira contro l'API.
+end note
+
+note right of RemediationProvider
+  Shirudo applica una mitigazione,
+  non una patch: dopo apply_shield
+  il finding è "mitigated" e la
+  patch del fornitore resta da
+  pianificare.
+end note
+
+@enduml

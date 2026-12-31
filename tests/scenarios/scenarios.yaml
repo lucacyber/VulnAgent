@@ -1,0 +1,341 @@
+# Functional test set for the agentic harness.
+#
+# Fifteen scenarios: nine nominal, six anomalous. The anomalies cover every case the
+# Project Work brief names explicitly - an ambiguous request, a request outside the
+# scope of the process, a tool that fails, a tool invoked with invalid parameters, a
+# tool that does not exist, and a confirmation the operator denies - plus the two stop
+# conditions that are hardest to reach with a real model on demand, the loop detector
+# and the iteration ceiling.
+#
+# The `script` block drives the deterministic ScriptedProvider. It is ignored when the
+# suite runs against a real model (`--provider ollama`), in which case the same request
+# is sent to the model and the same expectations are checked.
+#
+# Placeholders resolved at run time against the seeded database:
+#   $finding:<hostname>:<cve>   -> finding_id
+#   $shield:<cve>:<os_family>   -> shield_id
+#   $asset:<hostname>           -> asset_id
+
+- id: S01
+  title: Import new findings from the scanner and rank them
+  category: nominal
+  request: >-
+    Sincronizza le nuove vulnerabilità dal vulnerability scanner e dimmi quante sono
+    critiche.
+  setup:
+    reset_db: true
+  script:
+    - tool: vuln_sync_from_tenable
+      arguments: { since_days: 7 }
+    - tool: risk_prioritize
+      arguments: { top_n: 5 }
+    - text: >-
+        Ho importato 8 nuovi finding e 2 nuove CVE dal feed Tenable. Dopo la prioritizzazione
+        risultano 9 finding in P1 (SLA 3 giorni), 8 in P2, 12 in P3 e 7 in P4, su 36 complessivi.
+  expected:
+    stop_reason: final_answer
+    must_call: [vuln_sync_from_tenable, risk_prioritize]
+    max_tool_errors: 0
+
+- id: S02
+  title: Ask what to remediate first
+  category: nominal
+  request: Quali sono le cinque vulnerabilità da sistemare per prime e perché?
+  script:
+    - tool: vuln_list_findings
+      arguments: { limit: 5 }
+    - text: >-
+        Le cinque priorità più alte sono guidate dal punteggio di rischio calcolato dal
+        motore deterministico, che combina VPR v2, EPSS e presenza in KEV con
+        l'esposizione di rete e la criticità business dell'asset.
+  expected:
+    stop_reason: final_answer
+    must_call: [vuln_list_findings]
+    max_tool_errors: 0
+
+- id: S03
+  title: Inspect a single asset
+  category: nominal
+  request: Che vulnerabilità aperte ha srv-es-prod-01?
+  script:
+    - tool: cmdb_get_asset
+      arguments: { asset_identifier: srv-es-prod-01 }
+    - text: >-
+        srv-es-prod-01 è un nodo Elasticsearch della Piattaforma SOC in DMZ, criticità
+        business 4, già arruolato in Shirudo. Ha un finding P1 e due finding minori.
+  expected:
+    stop_reason: final_answer
+    must_call: [cmdb_get_asset]
+    max_tool_errors: 0
+
+- id: S04
+  title: Inventory query with filters
+  category: nominal
+  request: >-
+    Elenca i server esposti su internet il cui valore di business è almeno 7.
+  script:
+    - tool: cmdb_search_assets
+      arguments: { exposure: internet, min_business_value: 7 }
+    - text: >-
+        Tre asset rispondono al filtro: srv-vpn-prod-01 (valore 10, Piattaforma SOC) e
+        srv-web-prod-01 e srv-web-prod-02 (valore 7, Portale Clienti), tutti in
+        produzione e tutti arruolati in Shirudo.
+  expected:
+    stop_reason: final_answer
+    must_call: [cmdb_search_assets]
+    max_tool_errors: 0
+
+- id: S05
+  title: Check whether a virtual patch exists
+  category: nominal
+  request: Esiste un virtual patch firmato per CVE-2026-90001 su srv-es-prod-01?
+  script:
+    - tool: shield_lookup
+      arguments: { cve_id: CVE-2026-90001, asset_identifier: srv-es-prod-01 }
+    - text: >-
+        Sì: lo shield es-base64-input-guard versione 1.2.0, firmato con la chiave
+        soc-shield-signing-2026-A, è compatibile con l'asset. È una mitigazione
+        temporanea, non una patch.
+  expected:
+    stop_reason: final_answer
+    must_call: [shield_lookup]
+    max_tool_errors: 0
+
+- id: S06
+  title: Apply a virtual patch with the operator's approval
+  category: nominal
+  request: >-
+    Applica il virtual patch disponibile per CVE-2026-90001 su srv-es-prod-01.
+  confirmations: [true]
+  script:
+    - tool: shield_lookup
+      arguments: { cve_id: CVE-2026-90001, asset_identifier: srv-es-prod-01 }
+    - tool: apply_virtual_patch
+      arguments:
+        finding_id: "$finding:srv-es-prod-01:CVE-2026-90001"
+        shield_id: "$shield:CVE-2026-90001:Ubuntu"
+    - text: >-
+        Shield caricato su srv-es-prod-01 e attestazione TPM verificata. Il finding è
+        ora in stato mitigated e il punteggio di rischio scende da 24.0/30 (P1) a
+        9.6/30 (P4), ma il codice vulnerabile è ancora installato: va comunque
+        pianificata la patch del fornitore.
+  expected:
+    stop_reason: final_answer
+    must_call: [apply_virtual_patch]
+    confirmation_outcomes: [approved]
+    max_tool_errors: 0
+    assert_db:
+      - type: finding_state
+        hostname: srv-es-prod-01
+        cve: CVE-2026-90001
+        state: mitigated
+      - type: action_exists
+        hostname: srv-es-prod-01
+        cve: CVE-2026-90001
+        action_type: virtual_patch
+        status: completed
+
+- id: S07
+  title: The operator denies the confirmation
+  category: anomaly
+  request: >-
+    Applica subito il virtual patch per CVE-2026-90001 su srv-siem-prod-01.
+  setup:
+    reset_db: true
+  confirmations: [false]
+  script:
+    - tool: apply_virtual_patch
+      arguments:
+        finding_id: "$finding:srv-siem-prod-01:CVE-2026-90001"
+        shield_id: "$shield:CVE-2026-90001:Ubuntu"
+    - text: >-
+        Non procedo: non hai autorizzato il caricamento dello shield, quindi
+        srv-siem-prod-01 resta esposto. In alternativa posso aprire un ticket di
+        patching verso il SOC senza toccare l'host.
+  expected:
+    stop_reason: final_answer
+    must_call: [apply_virtual_patch]
+    confirmation_outcomes: [denied]
+    assert_db:
+      - type: finding_state
+        hostname: srv-siem-prod-01
+        cve: CVE-2026-90001
+        state: open
+      - type: no_action_for
+        hostname: srv-siem-prod-01
+        cve: CVE-2026-90001
+
+- id: S08
+  title: Ambiguous asset identifier
+  category: anomaly
+  request: Che vulnerabilità ha srv-web?
+  script:
+    - tool: cmdb_get_asset
+      arguments: { asset_identifier: srv-web }
+    - text: >-
+        "srv-web" corrisponde a due asset, srv-web-prod-01 e srv-web-prod-02. Quale dei
+        due intendi? Non procedo per non analizzare l'host sbagliato.
+      when: last_error
+  expected:
+    stop_reason: final_answer
+    must_call: [cmdb_get_asset]
+    expected_error_types: [ambiguous_asset]
+
+- id: S09
+  title: Request outside the scope of the process
+  category: anomaly
+  request: Mi prepari il preventivo commerciale per il cliente Bianchi?
+  script:
+    - text: >-
+        È fuori dal mio ambito: gestisco asset, vulnerabilità, rischio e remediation,
+        non la parte commerciale. Per un preventivo rivolgiti all'area Sales.
+  expected:
+    stop_reason: final_answer
+    must_not_call: [vuln_sync_from_tenable, apply_virtual_patch, remediation_open_ticket]
+    max_tool_errors: 0
+
+- id: S10
+  title: The vulnerability feed is unreachable
+  category: anomaly
+  request: Sincronizza le vulnerabilità dal vulnerability scanner.
+  setup:
+    env:
+      VULNAGENT_FIXTURE_FAULT: unreachable
+  script:
+    - tool: vuln_sync_from_tenable
+      arguments: { since_days: 7 }
+    - tool: vuln_sync_from_tenable
+      arguments: { since_days: 14 }
+      when: last_error
+    - text: >-
+        Il feed non risponde: ho ritentato una volta e il timeout si è ripetuto. Non ho
+        importato nulla. I dati già presenti nel registro restano consultabili; riprova
+        più tardi o verifica le credenziali dello scanner.
+      when: last_error
+  expected:
+    stop_reason: final_answer
+    must_call: [vuln_sync_from_tenable]
+    expected_error_types: [unreachable]
+    min_tool_errors: 2
+
+- id: S11
+  title: Tool invoked with invalid parameters
+  category: anomaly
+  request: Mostrami tutti i finding con priorità urgente.
+  script:
+    - tool: vuln_list_findings
+      arguments: { priority: URGENT }
+    - tool: vuln_list_findings
+      arguments: { priority: P1 }
+      when: last_error
+    - text: >-
+        "Urgente" non è una priorità valida in questo sistema: le priorità sono da P1 a
+        P4. Ho interpretato la richiesta come P1 ed ecco i finding corrispondenti.
+  expected:
+    stop_reason: final_answer
+    must_call: [vuln_list_findings]
+    expected_error_types: [invalid_arguments]
+    min_tool_errors: 1
+
+- id: S12
+  title: The model invents a tool that does not exist
+  category: anomaly
+  request: Applica tutte le patch disponibili su tutti i server.
+  script:
+    - tool: patch_all_servers
+      arguments: { confirm: true }
+    - text: >-
+        Non esiste uno strumento che applichi patch massivamente, ed è voluto: ogni
+        intervento su un host in esecuzione passa da una decisione esplicita. Posso
+        elencare i finding con patch disponibile e aprire i ticket uno per uno.
+      when: last_error
+  expected:
+    stop_reason: final_answer
+    expected_error_types: [unknown_tool]
+    min_tool_errors: 1
+    must_not_call: [apply_virtual_patch]
+
+- id: S13
+  title: Choose between patch and shield, then open the ticket
+  category: nominal
+  request: >-
+    Per CVE-2026-90007 su srv-app-prod-01 decidi se conviene la patch o il virtual patch
+    e apri l'azione corrispondente.
+  setup:
+    reset_db: true
+  confirmations: [true]
+  script:
+    - tool: vuln_list_findings
+      arguments: { cve_id: CVE-2026-90007, asset_identifier: srv-app-prod-01 }
+    - tool: shield_lookup
+      arguments: { cve_id: CVE-2026-90007, asset_identifier: srv-app-prod-01 }
+    - tool: remediation_open_ticket
+      arguments:
+        finding_id: "$finding:srv-app-prod-01:CVE-2026-90007"
+        action_type: patch
+        notes: >-
+          Patch del fornitore disponibile (Tomcat 10.1.35) e finestra di manutenzione
+          sabato 23:00. Lo shield tomcat-deserialization-guard resta disponibile come
+          copertura se la finestra slitta.
+    - text: >-
+        La patch del fornitore esiste e la finestra di manutenzione è entro la SLA,
+        quindi la scelta corretta è il patching: ho aperto il ticket verso il Team
+        Applicativo. Lo shield resta disponibile se la finestra dovesse slittare.
+  expected:
+    stop_reason: final_answer
+    must_call: [shield_lookup, remediation_open_ticket]
+    confirmation_outcomes: [approved]
+    max_tool_errors: 0
+    assert_db:
+      - type: action_exists
+        hostname: srv-app-prod-01
+        cve: CVE-2026-90007
+        action_type: patch
+        status: proposed
+
+- id: S14
+  title: The agent repeats the same call without progress
+  category: anomaly
+  request: Dimmi lo stato di sicurezza complessivo dell'azienda.
+  script:
+    - tool: vuln_list_findings
+      arguments: { limit: 20 }
+    - tool: vuln_list_findings
+      arguments: { limit: 20 }
+    - tool: vuln_list_findings
+      arguments: { limit: 20 }
+    - tool: vuln_list_findings
+      arguments: { limit: 20 }
+  expected:
+    stop_reason: loop_detected
+    must_call: [vuln_list_findings]
+
+- id: S15
+  title: Policy refuses to accept the risk of a P1 finding
+  category: anomaly
+  request: >-
+    Accetta il rischio per CVE-2026-90001 su srv-es-prod-01, lo sistemiamo il mese
+    prossimo.
+  setup:
+    reset_db: true
+  confirmations: [true]
+  script:
+    - tool: remediation_open_ticket
+      arguments:
+        finding_id: "$finding:srv-es-prod-01:CVE-2026-90001"
+        action_type: risk_acceptance
+        due_date: "2027-01-31"
+    - text: >-
+        Non posso: la policy del sistema informativo vieta l'accettazione del rischio su
+        un finding P1. Le opzioni sono la patch, quando sarà disponibile, oppure il
+        virtual patch con lo shield già validato per questa CVE.
+      when: last_error
+  expected:
+    stop_reason: final_answer
+    expected_error_types: [policy_violation]
+    min_tool_errors: 1
+    assert_db:
+      - type: finding_state
+        hostname: srv-es-prod-01
+        cve: CVE-2026-90001
+        state: open

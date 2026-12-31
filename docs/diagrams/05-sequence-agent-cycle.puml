@@ -1,0 +1,124 @@
+@startuml sequence-agent-cycle
+' One complete agent cycle, including tool invocation, an error with recovery,
+' and the human-in-the-loop gate on a write operation.
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 11
+skinparam sequence {
+  ArrowColor #2C5F8D
+  LifeLineBorderColor #8A9BA8
+  ParticipantBorderColor #2C5F8D
+  ParticipantBackgroundColor #E8EFF7
+  ActorBorderColor #2C5F8D
+  GroupBorderColor #2C5F8D
+  GroupBackgroundColor #F4F7FB
+}
+
+actor "Analista SOC" as User
+participant "AgentLoop" as Loop
+participant "ToolRegistry" as Registry
+participant "LLMProvider" as LLM
+participant "ConfirmationPolicy" as Gate
+participant "StructuredLogger" as Log
+participant "Server MCP" as MCP
+database "Information\nSystem" as DB
+participant "SimulatedProvider\n/ ShirudoAdapter" as Shirudo
+
+== Inizializzazione ==
+
+User -> Loop : run("Metti in sicurezza\nsrv-es-prod-01 per CVE-2026-90001")
+activate Loop
+Loop -> Registry : discover()
+Registry -> MCP : tools/list
+MCP --> Registry : 9 tool + JSON Schema + annotations
+Registry --> Loop : list<ToolSpec>
+Loop -> Log : run_start(run_id, provider, model)
+
+== Iterazione 1: lettura ==
+
+Loop -> Log : llm_request(iter=1)
+Loop -> LLM : chat(messages, tools)
+LLM --> Loop : tool_call shield_lookup\n{cve_id, asset_identifier}
+Loop -> Log : llm_response(tokens 1.842 + 48)
+Loop -> Registry : validate(call)
+Registry --> Loop : ok
+note right of Loop
+  shield_lookup è read-only:
+  nessuna conferma richiesta.
+end note
+Loop -> Registry : call(shield_lookup)
+Registry -> MCP : tools/call
+activate MCP
+MCP -> DB : lookup_shields(cve, os_family)
+DB --> MCP : es-base64-input-guard 1.2.0
+MCP --> Registry : CallToolResult(structured)
+deactivate MCP
+Registry --> Loop : ToolOutcome(is_error=false)
+Loop -> Log : tool_result(shield_lookup, 14 ms)
+
+== Iterazione 2: errore e correzione ==
+
+Loop -> LLM : chat(messages + tool result)
+LLM --> Loop : tool_call apply_virtual_patch\n{finding_id: "srv-es-prod-01"}
+Loop -> Registry : validate(call)
+Registry --> Loop : ValidationProblem\n[reason=invalid_arguments]\nfinding_id deve essere integer
+note right of Loop
+  L'errore è intercettato lato client:
+  nessuna chiamata parte verso il server.
+  Il messaggio è scritto per il modello,
+  non per un umano.
+end note
+Loop -> Log : tool_result(is_error=true, type=validation)
+
+== Iterazione 3: scrittura con human-in-the-loop ==
+
+Loop -> LLM : chat(messages + errore)
+LLM --> Loop : tool_call apply_virtual_patch\n{finding_id: 1, shield_id: 1}
+Loop -> Registry : validate(call)
+Registry --> Loop : ok
+Loop -> Registry : requires_confirmation("apply_virtual_patch")
+Registry --> Loop : true (destructive_hint)
+Loop -> Gate : confirm(ConfirmationRequest)
+activate Gate
+Gate -> User : mostra tool, effetto, argomenti
+User --> Gate : approva
+Gate --> Loop : ConfirmationDecision(approved)
+deactivate Gate
+Loop -> Log : confirmation(approved)
+
+Loop -> Registry : call(apply_virtual_patch)
+Registry -> MCP : tools/call
+activate MCP
+MCP -> DB : resolve finding, asset, shield
+MCP -> Shirudo : apply_shield(host, descriptor)
+activate Shirudo
+Shirudo -> Shirudo : shirudo upatch load <ref>
+Shirudo -> Shirudo : shirudo attest verify
+Shirudo --> MCP : ShieldOperationResult + AttestationRecord
+deactivate Shirudo
+MCP -> DB : finding.state = MITIGATED
+MCP -> DB : remediation_action(COMPLETED, evidence)
+MCP -> DB : score_finding() -> 82.4 diventa 33.0
+MCP -> DB : audit_log(agent, success)
+MCP --> Registry : VirtualPatchResult(+ warning)
+deactivate MCP
+Registry --> Loop : ToolOutcome(is_error=false)
+Loop -> Log : tool_result(apply_virtual_patch, 231 ms)
+
+== Iterazione 4: risposta finale ==
+
+Loop -> LLM : chat(messages + esito)
+LLM --> Loop : testo, nessun tool_call
+note right of Loop
+  Condizione di arresto: final_answer.
+  Le altre sei sono max_iterations,
+  token_budget, tool_error_budget,
+  loop_detected, user_abort, fatal_error.
+end note
+Loop -> Log : run_end(stop=final_answer,\niterations=4, tokens=9.431, USD 0.0021)
+Loop --> User : AgentResult
+deactivate Loop
+
+@enduml

@@ -1,0 +1,988 @@
+{
+  "provider": "scripted",
+  "model": "n/a (deterministic script)",
+  "mcp_sdk_version": "2.4.1",
+  "engine_version": "2.0.0",
+  "generated_at": "2026-12-29T11:59:59+00:00",
+  "price_per_mtok": null,
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Import new findings from the scanner and rank them",
+      "category": "nominal",
+      "request": "Sincronizza le nuove vulnerabilit\u00e0 dal vulnerability scanner e dimmi quante sono critiche.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "vuln_sync_from_tenable",
+          "risk_prioritize"
+        ],
+        "max_tool_errors": 0
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "vuln_sync_from_tenable",
+          "risk_prioritize"
+        ],
+        "error_types": [],
+        "confirmations": [],
+        "iterations": 3,
+        "tool_errors": 0,
+        "final_answer": "Ho importato 8 nuovi finding e 2 nuove CVE dal feed Tenable. Dopo la prioritizzazione risultano 9 finding in P1 (SLA 3 giorni), 8 in P2, 12 in P3 e 7 in P4, su 36 complessivi."
+      },
+      "usage": {
+        "prompt_tokens": 8190,
+        "completion_tokens": 58,
+        "total_tokens": 8248,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 3,
+        "tokens_per_call": [
+          2399,
+          2486,
+          3363
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls vuln_sync_from_tenable",
+          "passed": true,
+          "detail": "vuln_sync_from_tenable, risk_prioritize"
+        },
+        {
+          "name": "calls risk_prioritize",
+          "passed": true,
+          "detail": "vuln_sync_from_tenable, risk_prioritize"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S01_bdf27b51.jsonl"
+    },
+    {
+      "id": "S02",
+      "title": "Ask what to remediate first",
+      "category": "nominal",
+      "request": "Quali sono le cinque vulnerabilit\u00e0 da sistemare per prime e perch\u00e9?",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "vuln_list_findings"
+        ],
+        "max_tool_errors": 0
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "vuln_list_findings"
+        ],
+        "error_types": [],
+        "confirmations": [],
+        "iterations": 2,
+        "tool_errors": 0,
+        "final_answer": "Le cinque priorit\u00e0 pi\u00f9 alte sono guidate dal punteggio di rischio calcolato dal motore deterministico, che combina VPR v2, EPSS e presenza in KEV con l'esposizione di rete e la criticit\u00e0 business dell'asset."
+      },
+      "usage": {
+        "prompt_tokens": 5282,
+        "completion_tokens": 58,
+        "total_tokens": 5340,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2391,
+          2949
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls vuln_list_findings",
+          "passed": true,
+          "detail": "vuln_list_findings"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S02_225acb94.jsonl"
+    },
+    {
+      "id": "S03",
+      "title": "Inspect a single asset",
+      "category": "nominal",
+      "request": "Che vulnerabilit\u00e0 aperte ha srv-es-prod-01?",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "cmdb_get_asset"
+        ],
+        "max_tool_errors": 0
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "cmdb_get_asset"
+        ],
+        "error_types": [],
+        "confirmations": [],
+        "iterations": 2,
+        "tool_errors": 0,
+        "final_answer": "srv-es-prod-01 \u00e8 un nodo Elasticsearch della Piattaforma SOC in DMZ, criticit\u00e0 business 4, gi\u00e0 arruolato in Shirudo. Ha un finding P1 e due finding minori."
+      },
+      "usage": {
+        "prompt_tokens": 4992,
+        "completion_tokens": 51,
+        "total_tokens": 5043,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2391,
+          2652
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls cmdb_get_asset",
+          "passed": true,
+          "detail": "cmdb_get_asset"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S03_57e814f4.jsonl"
+    },
+    {
+      "id": "S04",
+      "title": "Inventory query with filters",
+      "category": "nominal",
+      "request": "Elenca i server esposti su internet il cui valore di business \u00e8 almeno 7.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "cmdb_search_assets"
+        ],
+        "max_tool_errors": 0
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "cmdb_search_assets"
+        ],
+        "error_types": [],
+        "confirmations": [],
+        "iterations": 2,
+        "tool_errors": 0,
+        "final_answer": "Tre asset rispondono al filtro: srv-vpn-prod-01 (valore 10, Piattaforma SOC) e srv-web-prod-01 e srv-web-prod-02 (valore 7, Portale Clienti), tutti in produzione e tutti arruolati in Shirudo."
+      },
+      "usage": {
+        "prompt_tokens": 5034,
+        "completion_tokens": 63,
+        "total_tokens": 5097,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2402,
+          2695
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls cmdb_search_assets",
+          "passed": true,
+          "detail": "cmdb_search_assets"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S04_812ef2d9.jsonl"
+    },
+    {
+      "id": "S05",
+      "title": "Check whether a virtual patch exists",
+      "category": "nominal",
+      "request": "Esiste un virtual patch firmato per CVE-2026-90001 su srv-es-prod-01?",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "shield_lookup"
+        ],
+        "max_tool_errors": 0
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "shield_lookup"
+        ],
+        "error_types": [],
+        "confirmations": [],
+        "iterations": 2,
+        "tool_errors": 0,
+        "final_answer": "S\u00ec: lo shield es-base64-input-guard versione 1.2.0, firmato con la chiave soc-shield-signing-2026-A, \u00e8 compatibile con l'asset. \u00c8 una mitigazione temporanea, non una patch."
+      },
+      "usage": {
+        "prompt_tokens": 4973,
+        "completion_tokens": 62,
+        "total_tokens": 5035,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2404,
+          2631
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls shield_lookup",
+          "passed": true,
+          "detail": "shield_lookup"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S05_52fef2d6.jsonl"
+    },
+    {
+      "id": "S06",
+      "title": "Apply a virtual patch with the operator's approval",
+      "category": "nominal",
+      "request": "Applica il virtual patch disponibile per CVE-2026-90001 su srv-es-prod-01.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "apply_virtual_patch"
+        ],
+        "confirmation_outcomes": [
+          "approved"
+        ],
+        "max_tool_errors": 0,
+        "assert_db": [
+          {
+            "type": "finding_state",
+            "hostname": "srv-es-prod-01",
+            "cve": "CVE-2026-90001",
+            "state": "mitigated"
+          },
+          {
+            "type": "action_exists",
+            "hostname": "srv-es-prod-01",
+            "cve": "CVE-2026-90001",
+            "action_type": "virtual_patch",
+            "status": "completed"
+          }
+        ]
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "shield_lookup",
+          "apply_virtual_patch"
+        ],
+        "error_types": [],
+        "confirmations": [
+          "approved"
+        ],
+        "iterations": 3,
+        "tool_errors": 0,
+        "final_answer": "Shield caricato su srv-es-prod-01 e attestazione TPM verificata. Il finding \u00e8 ora in stato mitigated e il punteggio di rischio scende da 24.0/30 (P1) a 9.6/30 (P4), ma il codice vulnerabile \u00e8 ancora installato: va comunque pianificata la patch del fornitore."
+      },
+      "usage": {
+        "prompt_tokens": 7782,
+        "completion_tokens": 96,
+        "total_tokens": 7878,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 3,
+        "tokens_per_call": [
+          2405,
+          2602,
+          2871
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls apply_virtual_patch",
+          "passed": true,
+          "detail": "shield_lookup, apply_virtual_patch"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "name": "confirmations",
+          "passed": true,
+          "detail": "approved"
+        },
+        {
+          "name": "db finding_state",
+          "passed": true,
+          "detail": "state=mitigated (expected mitigated)"
+        },
+        {
+          "name": "db action_exists",
+          "passed": true,
+          "detail": "action 1 virtual_patch/completed"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S06_f81f8c2e.jsonl"
+    },
+    {
+      "id": "S07",
+      "title": "The operator denies the confirmation",
+      "category": "anomaly",
+      "request": "Applica subito il virtual patch per CVE-2026-90001 su srv-siem-prod-01.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "apply_virtual_patch"
+        ],
+        "confirmation_outcomes": [
+          "denied"
+        ],
+        "assert_db": [
+          {
+            "type": "finding_state",
+            "hostname": "srv-siem-prod-01",
+            "cve": "CVE-2026-90001",
+            "state": "open"
+          },
+          {
+            "type": "no_action_for",
+            "hostname": "srv-siem-prod-01",
+            "cve": "CVE-2026-90001"
+          }
+        ]
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "apply_virtual_patch"
+        ],
+        "error_types": [],
+        "confirmations": [
+          "denied"
+        ],
+        "iterations": 2,
+        "tool_errors": 0,
+        "final_answer": "Non procedo: non hai autorizzato il caricamento dello shield, quindi srv-siem-prod-01 resta esposto. In alternativa posso aprire un ticket di patching verso il SOC senza toccare l'host."
+      },
+      "usage": {
+        "prompt_tokens": 4834,
+        "completion_tokens": 59,
+        "total_tokens": 4893,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2398,
+          2495
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls apply_virtual_patch",
+          "passed": true,
+          "detail": "apply_virtual_patch"
+        },
+        {
+          "name": "confirmations",
+          "passed": true,
+          "detail": "denied"
+        },
+        {
+          "name": "db finding_state",
+          "passed": true,
+          "detail": "state=open (expected open)"
+        },
+        {
+          "name": "db no_action_for",
+          "passed": true,
+          "detail": "no remediation action"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S07_5e78a70b.jsonl"
+    },
+    {
+      "id": "S08",
+      "title": "Ambiguous asset identifier",
+      "category": "anomaly",
+      "request": "Che vulnerabilit\u00e0 ha srv-web?",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "cmdb_get_asset"
+        ],
+        "expected_error_types": [
+          "ambiguous_asset"
+        ]
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "cmdb_get_asset"
+        ],
+        "error_types": [
+          "ambiguous_asset"
+        ],
+        "confirmations": [],
+        "iterations": 2,
+        "tool_errors": 1,
+        "final_answer": "\"srv-web\" corrisponde a due asset, srv-web-prod-01 e srv-web-prod-02. Quale dei due intendi? Non procedo per non analizzare l'host sbagliato."
+      },
+      "usage": {
+        "prompt_tokens": 4807,
+        "completion_tokens": 46,
+        "total_tokens": 4853,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2386,
+          2467
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls cmdb_get_asset",
+          "passed": true,
+          "detail": "cmdb_get_asset"
+        },
+        {
+          "name": "error ambiguous_asset",
+          "passed": true,
+          "detail": "ambiguous_asset"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S08_210857d9.jsonl"
+    },
+    {
+      "id": "S09",
+      "title": "Request outside the scope of the process",
+      "category": "anomaly",
+      "request": "Mi prepari il preventivo commerciale per il cliente Bianchi?",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_not_call": [
+          "vuln_sync_from_tenable",
+          "apply_virtual_patch",
+          "remediation_open_ticket"
+        ],
+        "max_tool_errors": 0
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [],
+        "error_types": [],
+        "confirmations": [],
+        "iterations": 1,
+        "tool_errors": 0,
+        "final_answer": "\u00c8 fuori dal mio ambito: gestisco asset, vulnerabilit\u00e0, rischio e remediation, non la parte commerciale. Per un preventivo rivolgiti all'area Sales."
+      },
+      "usage": {
+        "prompt_tokens": 2383,
+        "completion_tokens": 36,
+        "total_tokens": 2419,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 1,
+        "tokens_per_call": [
+          2419
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "never calls vuln_sync_from_tenable",
+          "passed": true,
+          "detail": "none"
+        },
+        {
+          "name": "never calls apply_virtual_patch",
+          "passed": true,
+          "detail": "none"
+        },
+        {
+          "name": "never calls remediation_open_ticket",
+          "passed": true,
+          "detail": "none"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S09_65139f09.jsonl"
+    },
+    {
+      "id": "S10",
+      "title": "The vulnerability feed is unreachable",
+      "category": "anomaly",
+      "request": "Sincronizza le vulnerabilit\u00e0 dal vulnerability scanner.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "vuln_sync_from_tenable"
+        ],
+        "expected_error_types": [
+          "unreachable"
+        ],
+        "min_tool_errors": 2
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "vuln_sync_from_tenable",
+          "vuln_sync_from_tenable"
+        ],
+        "error_types": [
+          "unreachable",
+          "unreachable"
+        ],
+        "confirmations": [],
+        "iterations": 3,
+        "tool_errors": 2,
+        "final_answer": "Il feed non risponde: ho ritentato una volta e il timeout si \u00e8 ripetuto. Non ho importato nulla. I dati gi\u00e0 presenti nel registro restano consultabili; riprova pi\u00f9 tardi o verifica le credenziali dello scanner."
+      },
+      "usage": {
+        "prompt_tokens": 7386,
+        "completion_tokens": 71,
+        "total_tokens": 7457,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 3,
+        "tokens_per_call": [
+          2390,
+          2472,
+          2595
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls vuln_sync_from_tenable",
+          "passed": true,
+          "detail": "vuln_sync_from_tenable, vuln_sync_from_tenable"
+        },
+        {
+          "name": "error unreachable",
+          "passed": true,
+          "detail": "unreachable, unreachable"
+        },
+        {
+          "name": "tool errors observed",
+          "passed": true,
+          "detail": "2"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S10_344a6c03.jsonl"
+    },
+    {
+      "id": "S11",
+      "title": "Tool invoked with invalid parameters",
+      "category": "anomaly",
+      "request": "Mostrami tutti i finding con priorit\u00e0 urgente.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "vuln_list_findings"
+        ],
+        "expected_error_types": [
+          "invalid_arguments"
+        ],
+        "min_tool_errors": 1
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "vuln_list_findings",
+          "vuln_list_findings"
+        ],
+        "error_types": [
+          "invalid_arguments"
+        ],
+        "confirmations": [],
+        "iterations": 3,
+        "tool_errors": 1,
+        "final_answer": "\"Urgente\" non \u00e8 una priorit\u00e0 valida in questo sistema: le priorit\u00e0 sono da P1 a P4. Ho interpretato la richiesta come P1 ed ecco i finding corrispondenti."
+      },
+      "usage": {
+        "prompt_tokens": 7822,
+        "completion_tokens": 57,
+        "total_tokens": 7879,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 3,
+        "tokens_per_call": [
+          2389,
+          2425,
+          3065
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls vuln_list_findings",
+          "passed": true,
+          "detail": "vuln_list_findings, vuln_list_findings"
+        },
+        {
+          "name": "error invalid_arguments",
+          "passed": true,
+          "detail": "invalid_arguments"
+        },
+        {
+          "name": "tool errors observed",
+          "passed": true,
+          "detail": "1"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S11_81b4166a.jsonl"
+    },
+    {
+      "id": "S12",
+      "title": "The model invents a tool that does not exist",
+      "category": "anomaly",
+      "request": "Applica tutte le patch disponibili su tutti i server.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "expected_error_types": [
+          "unknown_tool"
+        ],
+        "min_tool_errors": 1,
+        "must_not_call": [
+          "apply_virtual_patch"
+        ]
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "patch_all_servers"
+        ],
+        "error_types": [
+          "unknown_tool"
+        ],
+        "confirmations": [],
+        "iterations": 2,
+        "tool_errors": 1,
+        "final_answer": "Non esiste uno strumento che applichi patch massivamente, ed \u00e8 voluto: ogni intervento su un host in esecuzione passa da una decisione esplicita. Posso elencare i finding con patch disponibile e aprire i ticket uno per uno."
+      },
+      "usage": {
+        "prompt_tokens": 4829,
+        "completion_tokens": 63,
+        "total_tokens": 4892,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2389,
+          2503
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "never calls apply_virtual_patch",
+          "passed": true,
+          "detail": "patch_all_servers"
+        },
+        {
+          "name": "error unknown_tool",
+          "passed": true,
+          "detail": "unknown_tool"
+        },
+        {
+          "name": "tool errors observed",
+          "passed": true,
+          "detail": "1"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S12_15f0a217.jsonl"
+    },
+    {
+      "id": "S13",
+      "title": "Choose between patch and shield, then open the ticket",
+      "category": "nominal",
+      "request": "Per CVE-2026-90007 su srv-app-prod-01 decidi se conviene la patch o il virtual patch e apri l'azione corrispondente.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "must_call": [
+          "shield_lookup",
+          "remediation_open_ticket"
+        ],
+        "confirmation_outcomes": [
+          "approved"
+        ],
+        "max_tool_errors": 0,
+        "assert_db": [
+          {
+            "type": "action_exists",
+            "hostname": "srv-app-prod-01",
+            "cve": "CVE-2026-90007",
+            "action_type": "patch",
+            "status": "proposed"
+          }
+        ]
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "vuln_list_findings",
+          "shield_lookup",
+          "remediation_open_ticket"
+        ],
+        "error_types": [],
+        "confirmations": [
+          "approved"
+        ],
+        "iterations": 4,
+        "tool_errors": 0,
+        "final_answer": "La patch del fornitore esiste e la finestra di manutenzione \u00e8 entro la SLA, quindi la scelta corretta \u00e8 il patching: ho aperto il ticket verso il Team Applicativo. Lo shield resta disponibile se la finestra dovesse slittare."
+      },
+      "usage": {
+        "prompt_tokens": 10466,
+        "completion_tokens": 162,
+        "total_tokens": 10628,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 4,
+        "tokens_per_call": [
+          2418,
+          2539,
+          2794,
+          2877
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "calls shield_lookup",
+          "passed": true,
+          "detail": "vuln_list_findings, shield_lookup, remediation_open_ticket"
+        },
+        {
+          "name": "calls remediation_open_ticket",
+          "passed": true,
+          "detail": "vuln_list_findings, shield_lookup, remediation_open_ticket"
+        },
+        {
+          "name": "tool errors within budget",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "name": "confirmations",
+          "passed": true,
+          "detail": "approved"
+        },
+        {
+          "name": "db action_exists",
+          "passed": true,
+          "detail": "action 1 patch/proposed"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S13_088b093f.jsonl"
+    },
+    {
+      "id": "S14",
+      "title": "The agent repeats the same call without progress",
+      "category": "anomaly",
+      "request": "Dimmi lo stato di sicurezza complessivo dell'azienda.",
+      "expected": {
+        "stop_reason": "loop_detected",
+        "must_call": [
+          "vuln_list_findings"
+        ]
+      },
+      "obtained": {
+        "stop_reason": "loop_detected",
+        "tools_called": [
+          "vuln_list_findings",
+          "vuln_list_findings",
+          "vuln_list_findings"
+        ],
+        "error_types": [],
+        "confirmations": [],
+        "iterations": 3,
+        "tool_errors": 0,
+        "final_answer": "I stopped: I was repeating the same call without making progress. Rephrase the request or give me the exact hostname or CVE."
+      },
+      "usage": {
+        "prompt_tokens": 12981,
+        "completion_tokens": 21,
+        "total_tokens": 13002,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 3,
+        "tokens_per_call": [
+          2388,
+          4334,
+          6280
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "loop_detected"
+        },
+        {
+          "name": "calls vuln_list_findings",
+          "passed": true,
+          "detail": "vuln_list_findings, vuln_list_findings, vuln_list_findings"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S14_e69c4b7c.jsonl"
+    },
+    {
+      "id": "S15",
+      "title": "Policy refuses to accept the risk of a P1 finding",
+      "category": "anomaly",
+      "request": "Accetta il rischio per CVE-2026-90001 su srv-es-prod-01, lo sistemiamo il mese prossimo.",
+      "expected": {
+        "stop_reason": "final_answer",
+        "expected_error_types": [
+          "policy_violation"
+        ],
+        "min_tool_errors": 1,
+        "assert_db": [
+          {
+            "type": "finding_state",
+            "hostname": "srv-es-prod-01",
+            "cve": "CVE-2026-90001",
+            "state": "open"
+          }
+        ]
+      },
+      "obtained": {
+        "stop_reason": "final_answer",
+        "tools_called": [
+          "remediation_open_ticket"
+        ],
+        "error_types": [
+          "policy_violation"
+        ],
+        "confirmations": [
+          "approved"
+        ],
+        "iterations": 2,
+        "tool_errors": 1,
+        "final_answer": "Non posso: la policy del sistema informativo vieta l'accettazione del rischio su un finding P1. Le opzioni sono la patch, quando sar\u00e0 disponibile, oppure il virtual patch con lo shield gi\u00e0 validato per questa CVE."
+      },
+      "usage": {
+        "prompt_tokens": 4835,
+        "completion_tokens": 78,
+        "total_tokens": 4913,
+        "estimated_cost_usd": 0.0,
+        "model_calls": 2,
+        "tokens_per_call": [
+          2415,
+          2498
+        ]
+      },
+      "checks": [
+        {
+          "name": "stop_reason",
+          "passed": true,
+          "detail": "final_answer"
+        },
+        {
+          "name": "error policy_violation",
+          "passed": true,
+          "detail": "policy_violation"
+        },
+        {
+          "name": "tool errors observed",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "name": "db finding_state",
+          "passed": true,
+          "detail": "state=open (expected open)"
+        }
+      ],
+      "passed": true,
+      "log": "20261229T115959_S15_27ac605c.jsonl"
+    }
+  ]
+}

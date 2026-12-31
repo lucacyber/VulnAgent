@@ -1,0 +1,225 @@
+@startuml er-schema
+' Entity-relationship schema of the information system database.
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 11
+skinparam class {
+  BackgroundColor #FCFCFD
+  BorderColor #2C5F8D
+  ArrowColor #2C5F8D
+  HeaderBackgroundColor #E8EFF7
+}
+hide circle
+hide methods
+
+package "CMDB" <<Rectangle>> {
+
+  entity business_service {
+    * service_id : INTEGER <<PK>>
+    --
+    * name : VARCHAR(120) <<UQ>>
+    * rpo_hours : FLOAT
+    * rto_hours : FLOAT
+    * mtd_hours : FLOAT
+    description : TEXT
+  }
+  note bottom of business_service
+    Business impact analysis.
+    Il valore di business 1-10 di
+    ogni asset del servizio e'
+    derivato da questi tre
+    obiettivi, non memorizzato.
+  end note
+
+  entity owner_group {
+    * owner_id : INTEGER <<PK>>
+    --
+    * name : VARCHAR(120) <<UQ>>
+    * mailbox : VARCHAR(160)
+    escalation_group : VARCHAR(120)
+  }
+
+  entity asset {
+    * asset_id : INTEGER <<PK>>
+    --
+    * hostname : VARCHAR(120) <<UQ>>
+    * ip_address : VARCHAR(45)
+    * os_family : VARCHAR(60)
+    * os_version : VARCHAR(60)
+    kernel_version : VARCHAR(60)
+    * environment : ENUM
+    * exposure : ENUM
+    * criticality_adjustment : INTEGER
+    maintenance_window : VARCHAR(120)
+    patch_group : VARCHAR(60)
+    tenable_asset_uuid : VARCHAR(64)
+    * shirudo_enabled : BOOLEAN
+    last_seen : TIMESTAMP
+    --
+    * service_id : INTEGER <<FK>>
+    * owner_id : INTEGER <<FK>>
+  }
+}
+
+package "Registro vulnerabilità" <<Rectangle>> {
+
+  entity vulnerability {
+    * vuln_id : INTEGER <<PK>>
+    --
+    * cve_id : VARCHAR(32) <<UQ>>
+    plugin_id : INTEGER
+    * title : VARCHAR(255)
+    description : TEXT
+    affected_product : VARCHAR(160)
+    cvss_v3_score : FLOAT
+    cvss_v4_score : FLOAT
+    epss_score : FLOAT
+    vpr_v2_score : FLOAT
+    vpr_v2_severity : VARCHAR(16)
+    * is_kev : BOOLEAN
+    * patch_available : BOOLEAN
+    patch_reference : VARCHAR(255)
+    published_date : DATE
+  }
+
+  entity finding {
+    * finding_id : INTEGER <<PK>>
+    --
+    * asset_id : INTEGER <<FK>>
+    * vuln_id : INTEGER <<FK>>
+    * state : ENUM
+    * first_seen : TIMESTAMP
+    * last_seen : TIMESTAMP
+    * source : VARCHAR(40)
+    tenable_finding_uuid : VARCHAR(64)
+    --
+    UQ (asset_id, vuln_id)
+  }
+
+  entity risk_assessment {
+    * assessment_id : INTEGER <<PK>>
+    --
+    * finding_id : INTEGER <<FK>>
+    * risk_score : FLOAT
+    * max_score : FLOAT
+    * priority : ENUM
+    * sla_due_date : DATE
+    * threat_component : FLOAT
+    * exposure_component : FLOAT
+    * business_component : FLOAT
+    * threat_gate : FLOAT
+    * mitigation_modifier : FLOAT
+    * rationale : TEXT
+    * engine_version : VARCHAR(16)
+    * computed_at : TIMESTAMP
+  }
+
+  entity shield_catalog {
+    * shield_id : INTEGER <<PK>>
+    --
+    * cve_id : VARCHAR(32)
+    * name : VARCHAR(120)
+    * upatch_ref : VARCHAR(255)
+    unload_ref : VARCHAR(255)
+    payload_sha256 : VARCHAR(64)
+    * version : VARCHAR(32)
+    * target_os_family : VARCHAR(60)
+    target_kernel_min : VARCHAR(32)
+    * signature_key_id : VARCHAR(80)
+    validated_at : DATE
+    tested_on : VARCHAR(160)
+    notes : TEXT
+  }
+
+  entity remediation_action {
+    * action_id : INTEGER <<PK>>
+    --
+    * finding_id : INTEGER <<FK>>
+    * action_type : ENUM
+    * status : ENUM
+    * requested_by : VARCHAR(80)
+    approved_by : VARCHAR(80)
+    * created_at : TIMESTAMP
+    executed_at : TIMESTAMP
+    due_date : DATE
+    shield_id : INTEGER <<FK>>
+    evidence_ref : VARCHAR(255)
+    notes : TEXT
+  }
+}
+
+package "Osservabilità dell'agente" <<Rectangle>> {
+
+  entity agent_run {
+    * run_id : VARCHAR(36) <<PK>>
+    --
+    * started_at : TIMESTAMP
+    ended_at : TIMESTAMP
+    * user_request : TEXT
+    * model_provider : VARCHAR(40)
+    * model_name : VARCHAR(80)
+    * iterations : INTEGER
+    stop_reason : VARCHAR(40)
+    final_answer : TEXT
+    * prompt_tokens : INTEGER
+    * completion_tokens : INTEGER
+    * total_tokens : INTEGER
+    * estimated_cost_usd : FLOAT
+    * tool_calls : INTEGER
+    * tool_errors : INTEGER
+    scenario_id : VARCHAR(40)
+  }
+
+  entity agent_step {
+    * step_id : INTEGER <<PK>>
+    --
+    * run_id : VARCHAR(36) <<FK>>
+    * step_index : INTEGER
+    * iteration : INTEGER
+    * step_type : ENUM
+    * timestamp : TIMESTAMP
+    latency_ms : INTEGER
+    tool_name : VARCHAR(80)
+    tool_arguments : TEXT
+    tool_result : TEXT
+    confirmation_outcome : VARCHAR(24)
+    error_type : VARCHAR(60)
+    error_message : TEXT
+    * prompt_tokens : INTEGER
+    * completion_tokens : INTEGER
+  }
+
+  entity audit_log {
+    * log_id : INTEGER <<PK>>
+    --
+    * timestamp : TIMESTAMP
+    * actor_type : VARCHAR(16)
+    * actor_id : VARCHAR(80)
+    * action : VARCHAR(80)
+    target_type : VARCHAR(40)
+    target_id : VARCHAR(40)
+    * outcome : VARCHAR(24)
+    run_id : VARCHAR(36)
+    details : TEXT
+  }
+}
+
+business_service ||--o{ asset : "supportato da"
+owner_group      ||--o{ asset : "responsabile di"
+asset            ||--o{ finding : "presenta"
+vulnerability    ||--o{ finding : "si manifesta in"
+finding          ||--o{ risk_assessment : "valutato da"
+finding          ||--o{ remediation_action : "trattato da"
+shield_catalog   ||--o{ remediation_action : "impiegato in"
+agent_run        ||--o{ agent_step : "composto da"
+
+note bottom of risk_assessment
+  Storico, non sovrascritto:
+  ogni priorità mostrata a un
+  operatore resta verificabile
+  con le sue componenti.
+end note
+
+@enduml

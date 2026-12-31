@@ -1,0 +1,85 @@
+@startuml use-case
+' Use case diagram - vulnerability management process, Sintesi Digitale S.r.l.
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 12
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #2C5F8D
+  ArrowColor #2C5F8D
+}
+skinparam actor {
+  BorderColor #2C5F8D
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #8A9BA8
+  BackgroundColor #FCFCFD
+}
+left to right direction
+
+actor "Analista SOC" as SOC
+actor "Referente\nInfrastruttura" as INFRA
+actor "CISO" as CISO
+
+rectangle "Agente AI + Server MCP\n(sistema informativo Vulnerability Management)" {
+
+  usecase "UC1\nConsultare l'inventario\ndegli asset" as UC1
+  usecase "UC2\nImportare i finding\ndallo scanner" as UC2
+  usecase "UC3\nCalcolare la priorità\nrisk-based" as UC3
+  usecase "UC4\nConsultare i finding\ne le SLA" as UC4
+  usecase "UC5\nVerificare la\ndisponibilità di uno shield" as UC5
+  usecase "UC6\nAprire un'azione\ndi remediation" as UC6
+  usecase "UC7\nApplicare un\nvirtual patch" as UC7
+  usecase "UC8\nRimuovere un\nvirtual patch" as UC8
+  usecase "UC9\nAutorizzare l'azione\n(human-in-the-loop)" as UC9
+  usecase "UC10\nConsultare log\ne costi di esercizio" as UC10
+  usecase "UC11\nRisolvere un asset\nin modo univoco" as UC11
+}
+
+actor "Tenable\nVulnerability Management" as TENABLE <<sistema>>
+actor "Host con\nruntime Shirudo" as SHIRUDO <<sistema>>
+
+SOC --> UC1
+SOC --> UC2
+SOC --> UC3
+SOC --> UC4
+SOC --> UC5
+SOC --> UC6
+SOC --> UC7
+INFRA --> UC1
+INFRA --> UC4
+INFRA --> UC6
+INFRA --> UC8
+CISO --> UC4
+CISO --> UC10
+
+UC2 ..> TENABLE : <<invoca>>
+UC7 ..> SHIRUDO : <<invoca>>
+UC8 ..> SHIRUDO : <<invoca>>
+
+UC6 ..> UC9 : <<include>>
+UC7 ..> UC9 : <<include>>
+UC8 ..> UC9 : <<include>>
+UC7 ..> UC5 : <<include>>
+UC1 ..> UC11 : <<include>>
+UC7 ..> UC11 : <<include>>
+UC2 ..> UC3 : <<extend>>
+
+note bottom of UC9
+  Vincolo di progetto: ogni caso d'uso
+  con effetti di scrittura include
+  l'autorizzazione esplicita di un operatore.
+end note
+
+note right of UC3
+  Motore deterministico:
+  VPR v2 + EPSS + KEV
+  x esposizione x criticità business.
+  Il modello linguistico non
+  calcola il punteggio.
+end note
+
+@enduml

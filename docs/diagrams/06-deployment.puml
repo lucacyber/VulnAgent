@@ -1,0 +1,78 @@
+@startuml deployment
+' Deployment view of the demo environment on AWS.
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 11
+skinparam node {
+  BackgroundColor #F4F7FB
+  BorderColor #2C5F8D
+}
+skinparam component {
+  BackgroundColor #FCFCFD
+  BorderColor #2C5F8D
+}
+skinparam database {
+  BackgroundColor #FCFCFD
+  BorderColor #2C5F8D
+}
+skinparam cloud {
+  BackgroundColor #FFFFFF
+  BorderColor #8A9BA8
+}
+
+node "Postazione operatore" as WS {
+  component "Harness agentico\n(CLI Typer)" as CLI
+  component "Ollama\nqwen2.5:7b" as OLLAMA
+}
+
+cloud "AWS - VPC 10.20.0.0/16" {
+
+  node "EC2 app  t3.small\nAmazon Linux 2023\nsubnet privata" as EC2 {
+    component "Server MCP\nuvicorn :8765\nstreamable-http" as MCPSRV
+    database "PostgreSQL 16\n(container)" as PG
+    component "Audit log\n+ JSONL" as LOGS
+  }
+
+  node "EC2 target  t3.small\nUbuntu 24.04 + NitroTPM\nsubnet privata" as TARGET {
+    component "Runtime Shirudo\n(CLI one-shot)" as SHI
+    component "Elasticsearch 8.x\n(servizio vulnerabile\ndi laboratorio)" as ES
+    component "eBPF shield\nes-base64-input-guard" as SHIELD
+  }
+
+  node "Bastion / SSM" as BAST
+}
+
+cloud "Internet" {
+  component "Tenable Vulnerability\nManagement\ncloud.tenable.com" as TENABLE
+  component "Registry OCI\nupatch firmati" as OCI
+}
+
+CLI -down-> MCPSRV : MCP 2026-07-28\nstreamable-http + bearer\n(tunnel SSH o VPN)
+CLI -left-> OLLAMA : HTTP /api/chat\n(il modello resta locale)
+MCPSRV --> PG : SQLAlchemy
+MCPSRV --> LOGS
+MCPSRV -right-> TENABLE : HTTPS\nX-ApiKeys\nPOST /vulns/export
+MCPSRV --> BAST
+BAST --> TARGET : SSH (chiave dedicata,\ncomando singolo)
+MCPSRV ..> SHI : shirudo upatch load/unload\nshirudo attest verify
+SHI --> OCI : pull dell'upatch firmato
+SHI --> SHIELD : carica nel kernel
+SHIELD -up-> ES : protegge il processo\nin esecuzione
+
+note right of TARGET
+  Nessun demone in ascolto sul target:
+  Shirudo è una CLI one-shot e ogni
+  load passa da un loader firmato che
+  il kernel verifica prima di eseguirlo.
+end note
+
+note bottom of CLI
+  Variante a processo singolo:
+  con transport stdio l'harness lancia
+  il server MCP come processo figlio e
+  nulla è in ascolto sulla rete.
+end note
+
+@enduml
